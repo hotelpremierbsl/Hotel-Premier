@@ -2888,7 +2888,7 @@ class HotelPremierApp {
         <p class="photo-reference-note">Images are for reference. Actual presentation may vary.</p>
 
         <div class="modal-dish-veg-guarantee">
-          <span class="veg-guarantee-icon" aria-hidden="true">🌱</span>
+          <span class="veg-guarantee-icon" aria-hidden="true"><svg class="premier-mini-icon premier-mini-icon--veg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">  <path class="premier-leaf-fill" d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" />  <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg></span>
           <div>
             <strong class="veg-guarantee-title">100% Pure Veg Kitchen Guarantee</strong>
             <p class="veg-guarantee-note">Please tell our team about any food allergies or dietary requirements.</p>

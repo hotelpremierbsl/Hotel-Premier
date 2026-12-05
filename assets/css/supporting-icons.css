@@ -1,0 +1,31 @@
+/* Supporting icons only. Main shortcuts, logo and partner identities are unchanged. */
+body { --premier-mini-ink:#7c2030; --premier-leaf-fill:#328361; --premier-leaf-outline:#155438; }
+body.theme-dark { --premier-mini-ink:#e6cc96; --premier-leaf-fill:#42966e; --premier-leaf-outline:#9bd0af; }
+body .premier-mini-icon { display:inline-block; width:20px; height:20px; flex:0 0 20px; vertical-align:-4px; color:var(--premier-mini-ink); background:currentColor; -webkit-mask:var(--premier-mini-source) center / contain no-repeat; mask:var(--premier-mini-source) center / contain no-repeat; }
+.premier-mini-icon--clock { --premier-mini-source:url("../icons/supporting/clock-3.svg"); }
+.premier-mini-icon--train { --premier-mini-source:url("../icons/supporting/train-front.svg"); }
+.premier-mini-icon--car { --premier-mini-source:url("../icons/supporting/car-front.svg"); }
+.premier-mini-icon--wifi { --premier-mini-source:url("../icons/supporting/wifi.svg"); }
+.premier-mini-icon--tv { --premier-mini-source:url("../icons/supporting/tv.svg"); }
+.premier-mini-icon--ac { --premier-mini-source:url("../icons/supporting/snowflake.svg"); }
+.premier-mini-icon--shower { --premier-mini-source:url("../icons/supporting/shower-head.svg"); }
+.premier-mini-icon--bus { --premier-mini-source:url("../icons/supporting/bus-front.svg"); }
+.premier-mini-icon--receipt { --premier-mini-source:url("../icons/supporting/receipt-text.svg"); }
+.premier-mini-icon--tooth { --premier-mini-source:url("../icons/supporting/brush.svg"); }
+.premier-mini-icon--soap { --premier-mini-source:url("../icons/supporting/bath.svg"); }
+.premier-mini-icon--water { --premier-mini-source:url("../icons/supporting/droplet.svg"); }
+.premier-mini-icon--coffee { --premier-mini-source:url("../icons/supporting/coffee.svg"); }
+.premier-mini-icon--phone { --premier-mini-source:url("../icons/supporting/phone.svg"); }
+body svg.premier-mini-icon--veg { background:none; -webkit-mask:none; mask:none; fill:none; stroke:var(--premier-leaf-outline); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.premier-mini-icon--veg .premier-leaf-fill { fill:var(--premier-leaf-fill); }
+.pill-main .premier-mini-icon { margin-inline-end:5px; }
+body :is(.guarantee-icon,.route-icon-badge) .premier-mini-icon { width:24px; height:24px; vertical-align:middle; }
+body .amenity-bullet-icon .premier-mini-icon { width:18px; height:18px; vertical-align:middle; }
+body :is(.signature-veg-seal,.veg-guarantee-icon) .premier-mini-icon { width:16px; height:16px; vertical-align:-3px; }
+@media (forced-colors:active) { body .premier-mini-icon { color:CanvasText; } body svg.premier-mini-icon--veg { stroke:CanvasText; } .premier-mini-icon--veg .premier-leaf-fill { fill:Canvas; } }
+/* The home hero remains navy in both themes; match its actual surface. */
+body .sanctuary-hero-content {
+  --premier-mini-ink:#e6cc96;
+  --premier-leaf-fill:#42966e;
+  --premier-leaf-outline:#9bd0af;
+}
