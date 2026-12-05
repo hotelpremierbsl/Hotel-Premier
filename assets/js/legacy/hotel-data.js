@@ -114,7 +114,7 @@ window.HOTEL_PREMIER_HOTEL_DATA = {
       description: 'A 172 sq.ft air-conditioned King room with a private balcony. Of the two rooms, one has a front road-facing balcony and one has a rear-facing balcony; allocation is subject to availability. Includes a one-time complimentary welcome snacks basket per stay, 2 premix teas, 2 packaged mineral water bottles, an electric kettle, toothbrush, toothpaste, shampoo and toiletries. Pride Pure Veg room service: 7:30 AM – 10:30 PM.',
     extraBedRate: 300,
       maxExtraBeds: 3,
-      extraBedDetail: 'Accommodates 2 to 3 Extra Beds (₹300/bed)',
+      extraBedDetail: 'Accommodates 2 to 3 Extra Beds',
       features: [
         ' King Size Luxury Bed',
         ' Total 2 Exclusive Rooms in Hotel',
@@ -127,12 +127,12 @@ window.HOTEL_PREMIER_HOTEL_DATA = {
         ' 24x7 Geyser Hot Water & Fresh Towels',
         ' Large Screen LED TV with Cable Connection & Free Wi-Fi',
         ' Front Desk Intercom & Room Service (7:30 AM – 10:30 PM)',
-        ' Can Accommodate 2–3 Extra Beds (₹300/bed)'
+        ' Can Accommodate 2–3 Extra Beds'
       ],
       tariff: {
         single: { roomOnly: 2400, withBreakfast: 2600 },
         double: { roomOnly: 2600, withBreakfast: 3000 },
-        extraBed: 300
+        extraBed: 300, extraBedCP: 500
       },
       tag: 'Exclusive VIP & Couple Suite (2 Rooms • Fits 2-3 Extra Beds)'
     },
@@ -156,28 +156,28 @@ window.HOTEL_PREMIER_HOTEL_DATA = {
         'assets/img/hotel-images/dlx-washroom-sanitized-1.jpg',
         'assets/img/hotel-images/dlx-washroom-sanitized-2.jpg'
       ],
-      description: 'A thoughtfully appointed 144 sq.ft air-conditioned Queen room. Includes a one-time complimentary welcome snacks basket per stay, 2 premix teas, 2 packaged mineral water bottles, an electric kettle, toothbrush, toothpaste, shampoo and toiletries. Four rooms available in the hotel.',
+      description: 'A thoughtfully appointed 144 sq.ft air-conditioned Queen room. Includes a one-time complimentary welcome snacks basket per stay, 2 premix teas, 2 packaged mineral water bottles, toothbrush, toothpaste, shampoo and toiletries. Four rooms available in the hotel.',
       extraBedRate: 300,
       maxExtraBeds: 1,
-      extraBedDetail: 'Accommodates 1 Extra Bed (₹300/bed)',
+      extraBedDetail: 'Accommodates 1 Extra Bed',
       features: [
         ' Queen Size Bed',
         ' Total 4 Rooms in Hotel',
         ' Silent Split Air Conditioning (Split AC)',
         ' 2 Complimentary Packaged Mineral Water Bottles',
-        ' Electric Kettle & 2 Complimentary Premix Teas',
+        ' 2 Complimentary Premix Teas',
         ' Complimentary Welcome Snacks Basket',
         ' Toothbrush, Toothpaste & Shampoo Included',
         ' Complimentary Toiletries',
         ' 24x7 Geyser Hot Water & Fresh Towels',
         ' Flat Screen LED TV with Cable Connection & Free Wi-Fi',
         ' Front Desk Intercom & Room Service (7:30 AM – 10:30 PM)',
-        ' Can Accommodate 1 Extra Bed (₹300/bed)'
+        ' Can Accommodate 1 Extra Bed'
       ],
       tariff: {
         single: { roomOnly: 2100, withBreakfast: 2300 },
         double: { roomOnly: 2400, withBreakfast: 2700 },
-        extraBed: 300
+        extraBed: 300, extraBedCP: 500
       },
       tag: 'Ideal for Couples & Executives (4 Rooms • Fits 1 Extra Bed)'
     },
@@ -197,28 +197,28 @@ window.HOTEL_PREMIER_HOTEL_DATA = {
         'assets/img/hotel-images/dlx-washroom-sanitized-1.jpg',
         'assets/img/hotel-images/dlx-washroom-sanitized-2.jpg'
       ],
-      description: 'A comfortable 144 sq.ft air-conditioned room with two separate single beds for friends, colleagues or family travelling together. Includes a one-time complimentary welcome snacks basket per stay, 2 premix teas, 2 packaged mineral water bottles, an electric kettle, toothbrush, toothpaste, shampoo and toiletries. Eight rooms available in the hotel.',
+      description: 'A comfortable 144 sq.ft air-conditioned room with two separate single beds for friends, colleagues or family travelling together. Includes a one-time complimentary welcome snacks basket per stay, 2 premix teas, 2 packaged mineral water bottles, toothbrush, toothpaste, shampoo and toiletries. Eight rooms available in the hotel.',
       extraBedRate: 300,
       maxExtraBeds: 2,
-      extraBedDetail: 'Accommodates 2 Extra Beds (₹300/bed)',
+      extraBedDetail: 'Accommodates 2 Extra Beds',
       features: [
         ' 2 Separate Single Beds',
         ' Total 8 Rooms in Hotel',
         ' Silent Split Air Conditioning (Split AC)',
         ' 2 Complimentary Packaged Mineral Water Bottles',
-        ' Electric Kettle & 2 Complimentary Premix Teas',
+        ' 2 Complimentary Premix Teas',
         ' Complimentary Welcome Snacks Basket',
         ' Toothbrush, Toothpaste & Shampoo Included',
         ' Complimentary Toiletries',
         ' 24x7 Geyser Hot Water & Fresh Towels',
         ' Flat Screen LED TV with Cable Connection & Free Wi-Fi',
         ' Front Desk Intercom & Room Service (7:30 AM – 10:30 PM)',
-        ' Can Accommodate 2 Extra Beds (₹300/bed)'
+        ' Can Accommodate 2 Extra Beds'
       ],
       tariff: {
         single: { roomOnly: 2100, withBreakfast: 2300 },
         double: { roomOnly: 2400, withBreakfast: 2700 },
-        extraBed: 300
+        extraBed: 300, extraBedCP: 500
       },
       tag: 'Most Popular for Wedding Guests & Barat (8 Rooms • Fits 2 Extra Beds)'
     }

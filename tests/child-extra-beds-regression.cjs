@@ -32,5 +32,5 @@ fields['booking-meal-plan'].value='CP';
 result=app.updateBookingEstimate();
 assert.equal(result.childExtraBeds,2);
 assert.equal(result.grossEstimate,2300,'CP must not charge for complimentary child beds');
-assert.match(fs.readFileSync('index.html','utf8'),/Children Aged 5–10 Inclusive/);
+assert.match(fs.readFileSync('index.html','utf8'),/children aged 5–10 inclusive/);
 console.log('PASS: complimentary child beds, paid/free shared limits and Royale/Queen/Twin capacity');

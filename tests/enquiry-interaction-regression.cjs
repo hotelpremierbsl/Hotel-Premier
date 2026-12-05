@@ -44,13 +44,13 @@ fields['booking-extra-beds']={value:'1'};fields['booking-child-extra-beds']={val
 fields['booking-checkin-date']={value:'2026-11-02'};fields['booking-checkin-time']={value:'19:45'};
 app.updateBookingEstimate();
 assert.equal(fields['booking-summary-paid-row'].hidden,false);
-assert.equal(fields['booking-summary-paid-beds'].textContent,'1');
+assert.equal(fields['booking-summary-paid-beds'].textContent,'1 × ₹500 × 2 nights');
 assert.equal(fields['booking-summary-child-row'].hidden,false);
 assert.equal(fields['booking-summary-arrival-row'].hidden,false);
 assert.match(fields['booking-summary-arrival'].textContent,/7:45 PM IST/);
 fields['booking-extra-beds'].value='0';fields['booking-child-extra-beds'].value='0';fields['booking-guests-count'].value='5';
 app.updateBookingEstimate();assert.equal(fields['booking-summary-occupancy'].hidden,false);
-assert.match(fields['booking-summary-occupancy'].textContent,/Adjust guests/);
+assert.match(fields['booking-summary-occupancy'].textContent,/Choose .*more paid or complimentary extra bed/);
 const html=fs.readFileSync('index.html','utf8');
 assert.match(html, /type="time" id="booking-checkin-time"/);
 assert.doesNotMatch(html, /4\+ Nights<\/option>|12:00 PM \(Standard\)/);
