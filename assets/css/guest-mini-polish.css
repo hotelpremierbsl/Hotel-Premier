@@ -69,3 +69,14 @@ body .veg-guarantee-icon { font-size:21px; }
   }
 }
 body #section-tariffs .guarantee-card { grid-template-columns:40px minmax(0,1fr); }
+
+/* Stay amenities: readable original artwork, with a reliable oral-care image. */
+body #section-stay .amenity-cat-list li {
+  min-height:34px; gap:11px; line-height:1.5; align-items:center;
+}
+body #section-stay .amenity-cat-list li .amenity-bullet-icon {
+  width:30px; height:30px; flex:0 0 30px; font-size:22px;
+}
+body #section-stay .amenity-cat-header { gap:10px; }
+body #section-stay .amenity-cat-icon { width:30px; height:32px; flex-basis:30px; font-size:23px; }
+body .amenity-oral-care-image { display:block; width:24px; height:24px; object-fit:contain; flex-shrink:0; }
