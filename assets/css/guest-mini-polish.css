@@ -1,0 +1,29 @@
+/* Original coloured mini icons, refined without replacing their artwork. */
+body .guest-detail-emoji {
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 1.35em; width:1.35em; height:1.4em;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:1.16em; line-height:1; vertical-align:middle;
+}
+body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-main {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  white-space:normal; overflow:visible; text-overflow:clip; min-height:2.7em;
+}
+.guest-detail-label { min-width:0; line-height:1.35; text-wrap:balance; }
+body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-sub {
+  white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35;
+}
+body .amenity-cat-list li .amenity-bullet-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 24px; width:24px; height:26px; line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+body :is(.guarantee-icon,.route-icon-badge) {
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+body .veg-guarantee-icon { display:inline-flex; align-items:center; justify-content:center; min-width:26px; }
+@media (max-width:480px) {
+  body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill { padding:9px 7px; gap:4px; }
+  body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-main { font-size:.78rem; }
+}
