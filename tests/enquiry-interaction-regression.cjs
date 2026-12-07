@@ -54,6 +54,8 @@ assert.match(fields['booking-summary-occupancy'].textContent,/Choose .*more paid
 const html=fs.readFileSync('index.html','utf8');
 assert.match(html, /type="time" id="booking-checkin-time"/);
 assert.doesNotMatch(html, /4\+ Nights<\/option>|12:00 PM \(Standard\)/);
-assert.match(html, /footer-brand-m">M<span class="footer-brand-birds"/);
+assert.ok(html.includes('class="footer-brand-m" aria-hidden="true">M</span>'));
+assert.ok(html.includes('<img class="footer-brand-birds" src="assets/icons/premier-footer-birds-v2.png"'));
+assert.ok(!html.includes('>M<span class="footer-brand-birds"'), 'Bird image must remain outside the clipped letter span');
 assert.equal(html.replace(/([?&]v=)[\w.-]+/g,'$1BUILD'),require('./public-build-helper.cjs').fallbackHTML().replace(/([?&]v=)[\w.-]+/g,'$1BUILD'), 'Fallback document must match published entry');
 console.log('PASS: IST midnight, exact arrival times, overlay dismissal, occupancy-aware estimates and matching fallback');
