@@ -75,3 +75,6 @@ The owner reported that only one footer bird was visible. Replaced the offset cr
 
 ## Mobile footer compatibility — 8 December 2026
 The owner still could not see the bird group on a mobile phone. Changed the footer to a direct transparent PNG of the unchanged original four-bird silhouette, with the existing gold finish baked into the image. This avoids mobile SVG image/mask differences entirely. Increased the displayed group to 72×44 for the smaller birds to remain distinguishable. A new unique asset address avoids reuse of the older artwork. Header unchanged. Build and transparent-image verification passed; actual affected phone verification remains with the owner.
+
+## iPhone screenshot clipping correction — 8 December 2026
+Owner screenshot showed only the bottom bird despite current assets being deployed. Previous mask/image replacement left the artwork nested inside the glossy text span. Changed footer structure to three text cells and a separate direct IMG in its own 44px grid row above M, outside all text-clipping ancestors. Preview confirmed all four birds, loaded direct image, no mask and no background-clip:text ancestor at 375px. Header unchanged. Build and HTML validation passed. Actual affected iPhone must still confirm the visual result.
