@@ -9,6 +9,12 @@
   track.scrollTo({left:track.scrollLeft+rect.left-box.left-(track.clientWidth-rect.width)/2,behavior:behavior()});
  }
  function init(){
+  // Resolve refresh/deep-link visibility immediately, before public content hydration.
+  // The normal app startup remains responsible for data, forms and navigation state.
+  if(!w.app&&w.HotelGuestNetwork){
+   const section=w.HotelGuestNetwork.resolve(w.location);
+   for(const element of document.querySelectorAll('.section-wrapper,#guest-feedback-section'))element.style.display=element.id===section?'block':'none';
+  }
   const header=document.querySelector('.app-header');
   const measure=()=>document.documentElement.style.setProperty('--guest-header-height',(header?.getBoundingClientRect().height||0)+'px');
   measure();if(w.ResizeObserver&&header)new ResizeObserver(measure).observe(header);

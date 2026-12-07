@@ -80,3 +80,26 @@ body #section-stay .amenity-cat-list li .amenity-bullet-icon {
 body #section-stay .amenity-cat-header { gap:10px; }
 body #section-stay .amenity-cat-icon { width:30px; height:32px; flex-basis:30px; font-size:23px; }
 body .amenity-oral-care-image { display:block; width:24px; height:24px; object-fit:contain; flex-shrink:0; }
+
+/* Original birds above M, with reserved space on narrow screens. */
+body .brand-hotel-name { padding-top:15px; overflow:visible; }
+body .header-brand-m { display:inline-block; position:relative; color:#f0cd83; -webkit-text-fill-color:currentColor; }
+body .header-brand-birds { display:block; position:absolute; width:30px; height:19px; left:50%; bottom:calc(100% - 1px); transform:translateX(-50%); background:var(--brand-gold-polish,#f0cd83); -webkit-mask:url('../img/premier-original-logo.png') -55.4px -2.7px / 121.6px 54.3px no-repeat; mask:url('../img/premier-original-logo.png') -55.4px -2.7px / 121.6px 54.3px no-repeat; pointer-events:none; }
+body #dish-detail-body > .delivery-buttons-container[hidden] { display:none; }
+/* Startup status must not push the sticky header down during refresh. */
+#content-startup-status { position:fixed; inset:auto 12px 12px; z-index:10; width:fit-content; max-width:calc(100% - 24px); margin:auto; padding:9px 14px; border-radius:12px; background:var(--surface,#f6f0e6); color:var(--text,#202b38); box-shadow:0 3px 14px #0002; pointer-events:none; }
+.guest-enquiry-choices { box-sizing:border-box; width:min(460px,calc(100% - 24px)); max-height:calc(100dvh - 32px); overflow:auto; padding:22px; border:1px solid var(--premier-nav-edge,#bfa776); border-radius:20px; background:var(--surface,#f6f0e6); color:var(--text,#202b38); box-shadow:0 18px 65px #0005; }
+.guest-enquiry-choices::backdrop { background:#0c172b88; backdrop-filter:blur(5px); }
+.guest-enquiry-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.guest-enquiry-heading h2 { margin:0; font-family:var(--font-royal); font-size:1.3rem; color:var(--accent,#7c2030); }
+.guest-enquiry-choices > p { margin:12px 0 20px; line-height:1.5; }
+.guest-enquiry-options { display:grid; gap:12px; }
+.guest-enquiry-options button { display:grid; gap:6px; width:100%; padding:17px; border:1px solid #bfa77688; border-radius:12px; text-align:left; font:inherit; color:inherit; background:linear-gradient(135deg,#d5b57416,#d5b57407); cursor:pointer; }
+.guest-enquiry-options strong { font-family:var(--font-royal); font-size:1.05rem; }
+.guest-enquiry-options span { font-size:.85rem; line-height:1.45; }
+.guest-enquiry-options button:is(:hover,:focus-visible) { border-color:#b68c49; background:linear-gradient(115deg,#ba914d,#f6e2ae,#be9854); color:#30271c; }
+body.theme-dark .guest-enquiry-heading h2 { color:#edd3a1; }
+@media (max-width:480px) { body .brand-hotel-name { padding-top:14px; } .guest-enquiry-choices { padding:18px; } }
+
+body #guest-enquiry-choices { inset:0; margin:auto; width:min(460px,calc(100% - 24px)); height:fit-content; }
+body #guest-enquiry-choices .modal-close-btn { color:var(--text,#202b38); background:var(--guest-icon-surface); border:1px solid var(--guest-icon-border); flex-shrink:0; }

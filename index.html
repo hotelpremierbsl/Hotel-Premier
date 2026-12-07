@@ -7,6 +7,7 @@
   <script>
     (function() {
       try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var m = localStorage.getItem('hotel_premier_theme_choice') || localStorage.getItem('hp_theme_mode') || 'system';
         var d = m === 'dark' || (m === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         var r = document.documentElement;
@@ -96,7 +97,7 @@
     <div class="header-top">
       <a href="#home" class="brand-wrapper" onclick="if(window.app) window.app.switchSection('section-home'); return false;">
         <div class="brand-text-block" id="header-brand-logo-crest" onclick="if(window.app) window.app.handleBrandLogoTap(event)">
-          <h1 class="brand-hotel-name">HOTEL PREMIER</h1>
+          <h1 class="brand-hotel-name" aria-label="Hotel Premier">HOTEL PRE<span class="header-brand-m">M<span class="header-brand-birds" aria-hidden="true"></span></span>IER</h1>
           <span class="brand-tagline" id="brand-tagline-text" data-i18n="brandTagline">A HOME IN BHUSAWAL</span>
         </div>
       </a>
@@ -184,7 +185,7 @@
         </button>
 
         <!-- Room Enquiry CTA -->
-        <button class="hotel-nav-reserve-btn" onclick="window.app ? window.app.openConciergeBookingModal() : null">
+        <button class="hotel-nav-reserve-btn" onclick="window.HotelEnquiry?.open()">
           <span class="premier-nav-icon premier-nav-icon--enquiry" aria-hidden="true"></span><span class="premier-nav-enquiry-full" data-i18n="btnReserveStay">Room Enquiry</span><span class="premier-nav-enquiry-short" data-i18n="navEnquiryShort">Enquiry</span>
         </button>
       </div>
@@ -693,12 +694,6 @@
       </button>
     </div>
 
-    <div class="tariff-plan-switcher" role="group" aria-label="View tariff plans">
-      <button type="button" class="tariff-plan-btn active" data-plan="all" aria-pressed="true" onclick="window.app.setTariffPlanView('all')">All plans</button>
-      <button type="button" class="tariff-plan-btn" data-plan="ro" aria-pressed="false" onclick="window.app.setTariffPlanView('ro')">Room only (RO)</button>
-      <button type="button" class="tariff-plan-btn" data-plan="cp" aria-pressed="false" onclick="window.app.setTariffPlanView('cp')">With breakfast (CP)</button>
-    </div>
-
     <!-- Organized Suite Rate Cards Grid -->
     <div class="tariff-suites-grid">
 
@@ -1012,7 +1007,7 @@
           <!-- Signature 1: Veg Pride Special -->
           <div class="signature-dish-card" onclick="window.app ? window.app.openDishDetail('vs-1') : null">
             <div class="signature-photo-wrap">
-              <img height="683" width="900" src="assets/img/menu-images/veg-specialities/veg-pride-special-1.jpg" alt="Veg Pride Special" class="signature-dish-img" loading="lazy">
+              <img height="683" width="900" src="assets/img/menu-uploads/published-613e8d37e481509f05a76181.webp" data-menu-photo="vs-1" alt="Veg Pride Special" class="signature-dish-img" loading="lazy">
               <span class="signature-badge-overlay">👑 Pride House Special</span>
             </div>
             <div class="signature-card-body">
@@ -2055,6 +2050,16 @@
     </div>
   </div>
 
+  <dialog id="guest-enquiry-choices" class="guest-enquiry-choices" aria-labelledby="guest-enquiry-heading">
+    <header class="guest-enquiry-heading"><h2 id="guest-enquiry-heading">How may we help?</h2><button type="button" class="modal-close-btn" aria-label="Close enquiry choices" onclick="window.HotelEnquiry.close()">✕</button></header>
+    <p>Choose your enquiry. Our team will confirm availability.</p>
+    <div class="guest-enquiry-options">
+      <button type="button" data-enquiry-kind="room"><strong>Room Stay</strong><span>Rooms, dates &amp; a clear estimate</span></button>
+      <button type="button" data-enquiry-kind="group"><strong>Group Stay</strong><span>Your room mix &amp; group requirements</span></button>
+      <button type="button" data-enquiry-kind="event"><strong>Restaurant Celebration</strong><span>Birthdays &amp; gatherings at Pride Restaurant</span></button>
+    </div>
+  </dialog>
+
   <!-- Load Application Scripts (v20.51) -->
   <script src="assets/js/local-lock.js?v=22.119"></script>
   <script src="assets/js/photo-storage.js?v=22.119"></script>
@@ -2085,6 +2090,7 @@
   <script src="assets/js/section-navigation.js?v=22.119"></script>
   <script src="assets/js/premier-navigation.js?v=1.0.0"></script>
   <script src="assets/js/guest-scroll.js?v=1.0.0"></script>
+  <script src="assets/js/guest-enquiry.js?v=1.0.0"></script>
   <script src="assets/js/app.js?v=22.119"></script>
   <script src="assets/js/content-studio.js?v=22.119"></script>
   <script src="assets/js/property-gallery.js?v=22.119"></script>

@@ -176,3 +176,7 @@ body .hotel-nav-editorial.is-compact .premier-nav-enquiry-short { display:inline
   body .hotel-nav-editorial button,
   body .hotel-nav-editorial button::after { transition:none; }
 }
+
+/* More highlights while open and while a secondary destination is selected. */
+body .hotel-nav-editorial .premier-nav-more[aria-expanded="true"] { color:var(--premier-nav-accent); background:var(--premier-nav-hover); }
+body .hotel-nav-editorial .premier-nav-more[aria-expanded="true"]::after { transform:scaleX(1); }

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes={'menu-items-grid':{},'menu-search-status':{},'recent-searches-bar':{style:{}},'recent-searches-list':{children:[],replaceChildren(){this.children=[];},appendChild(n){this.children.push(n);}}};
-const c={window:{},console,document:{readyState:'loading',addEventListener(){},getElementById:id=>nodes[id]||null,createElement(){return {addEventListener(type,fn){this[type]=fn;}};}}};
+const c={window:{},console,document:{readyState:'loading',addEventListener(){},querySelectorAll(){return [];},getElementById:id=>nodes[id]||null,createElement(){return {addEventListener(type,fn){this[type]=fn;}};}}};
 vm.createContext(c);vm.runInContext(fs.readFileSync('assets/js/app.js','utf8')+';window.App=HotelPremierApp;',c);
 const app=Object.create(c.window.App.prototype);
 Object.assign(app,{menuData:[{id:'one',categoryId:'breakfast'},{id:'two',categoryId:'breakfast'}],categories:[{id:'breakfast'}],activeSubCategories:{breakfast:'old-hidden-filter'},currentCategory:'all',currentFilter:'all',searchQuery:'',t:(k,f)=>f||k,getCategoryLocalizedName:()=> 'Morning Delights',getCategoryLocalizedSubtitle:()=>'',renderDishCard:d=>`<div data-dish="${d.id}"></div>`,bindDishActions(){},observeStaggeredCards(){}});

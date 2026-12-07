@@ -2361,7 +2361,28 @@ class HotelPremierApp {
     }
   }
 
+  syncSignaturePhotos() {
+    for (const image of document.querySelectorAll('[data-menu-photo]')) {
+      const dish = this.menuData?.filter(item => !item.groupedUnder && !item.notAvailable).flatMap(item => item.variants || []).find(option => option.id === image.dataset.menuPhoto && !option.hidden) || this.menuData?.find(item => item.id === image.dataset.menuPhoto);
+      if (!dish) continue;
+      const source = dish.image || 'assets/img/brand-placeholder.svg';
+      image.removeAttribute('srcset');
+      image.src = window.AssetPipeline?.versionedPhotoSource(source) || source;
+    }
+  }
+
+  syncDishDelivery(dish, variant) {
+    const excluded = new Set(['hh-beverages-group', 'ff-ice-cream-group', 'mm-sundae-group',
+      'cb-packaged-fruit-juice-group', 'ms-7', 'ms-cold-coffee', 'cb-1', 'cb-2',
+      'cb-jaljeera', 'cb-freshlime', 'cb-milkshakes-group', 'cb-mastani-group', 'cb-mocktails-group']);
+    const papad = ['fa-7', 'fa-8', 'fa-papad-group'].includes(dish.id) && /cheese.*masala/i.test(variant?.name || '');
+    const hidden = dish.categoryId === 'hot-hearty' || excluded.has(dish.id) || papad;
+    const actions = document.querySelector('#dish-detail-body > .delivery-buttons-container');
+    if (actions) actions.hidden = hidden;
+  }
+
   renderMenu() {
+    this.syncSignaturePhotos();
     // Without guest subcategory controls, no stale selection may hide dishes.
     this.activeSubCategories = {};
     const container = document.getElementById('menu-items-grid');
@@ -2934,6 +2955,7 @@ class HotelPremierApp {
     orderActions.appendChild(swiggyBtn);
     orderActions.appendChild(zomatoBtn);
     body.appendChild(orderActions);
+    this.syncDishDelivery(dish, activeVariant);
     this.renderDishPortions(dish,activeVariant);
     const detailContainer = body.querySelector('.modal-dish-detail-container');
     if (detailContainer) detailContainer.scrollTop = 0;
@@ -2973,6 +2995,7 @@ class HotelPremierApp {
     const arrivalBadge=document.getElementById('detail-new-arrival');
     if(arrivalBadge&&dishObj){const label=this.newArrivalLabel(dishObj,dishObj.variants?.find(v=>v.name===varName));arrivalBadge.textContent=label;arrivalBadge.hidden=!label;}
     this.currentDetailVariantIndex = dishObj?.variants?.findIndex(v => v.name === varName) ?? -1;
+    if (dishObj) this.syncDishDelivery(dishObj, dishObj.variants?.[this.currentDetailVariantIndex]);
     this.syncDetailFavorite();
 
     // 1. Update price
