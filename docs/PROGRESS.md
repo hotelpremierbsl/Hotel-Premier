@@ -69,3 +69,6 @@ Permanent production domain was verified on 7 December as https://www.hotelpremi
 
 ## Logo placement correction — 8 December 2026
 The owner clarified that logo birds belong only in the bottom/footer wordmark. Restored the pre-refinement header markup, sizing/overflow behavior and content-name synchronization. Footer birds and all other approved guest-interface improvements remain unchanged. Build and focused header/footer checks passed.
+
+## Complete footer bird artwork — 8 December 2026
+The owner reported that only one footer bird was visible. Replaced the offset crop of the full logo with a dedicated self-contained SVG view of the unchanged original bird group. Increased the displayed group to 64×39 and reserved footer clearance. Browser visually confirmed all four original birds on a 375px layout in light and dark modes. The top header remains unchanged. Public build and artwork rendering passed.

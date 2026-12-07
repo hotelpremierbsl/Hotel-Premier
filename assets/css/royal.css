@@ -640,9 +640,9 @@ body.theme-dark #concierge-booking-modal :is(.form-input,.form-select) { color-s
 }
 
 /* Exact original bird silhouettes, cropped as a colourable alpha mask — never redrawn. */
-.footer-brand-wordmark { padding-top:34px; font-family:var(--font-royal); font-size:1.45rem; font-weight:900; letter-spacing:3px; color:var(--brass-light); line-height:1.4; }
+.footer-brand-wordmark { padding-top:42px; font-family:var(--font-royal); font-size:1.45rem; font-weight:900; letter-spacing:3px; color:var(--brass-light); line-height:1.4; }
 .footer-brand-m { display:inline-block; position:relative; }
-.footer-brand-birds { position:absolute; width:50px; height:31px; left:50%; bottom:calc(100% - 3px); transform:translateX(-50%); background:currentColor; mask-image:url('../img/premier-original-logo.png'); -webkit-mask-image:url('../img/premier-original-logo.png'); mask-size:202.7px 90.5px; -webkit-mask-size:202.7px 90.5px; mask-position:-92.3px -4.5px; -webkit-mask-position:-92.3px -4.5px; mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat; pointer-events:none; }
+.footer-brand-birds { display:block; position:absolute; width:64px; height:39px; min-width:64px; min-height:39px; left:50%; bottom:calc(100% - 2px); transform:translateX(-50%); background:currentColor; mask-image:url('../icons/footer-logo-birds.svg'); -webkit-mask-image:url('../icons/footer-logo-birds.svg'); mask-size:contain; -webkit-mask-size:contain; mask-position:center; -webkit-mask-position:center; mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat; pointer-events:none; }
 
 /* Guest utility sheets share the same readable, calm crystal treatment. */
 .detail-photo-favorite { position:absolute; right:12px; bottom:12px; z-index:6; display:grid; place-items:center; width:36px; height:36px; padding:0; border:1px solid rgba(255,255,255,.55); border-radius:10px; color:#fff9ee; background:rgba(24,27,35,.78); backdrop-filter:blur(8px); font-size:23px; line-height:1; cursor:pointer; box-shadow:0 3px 12px rgba(0,0,0,.16); }
