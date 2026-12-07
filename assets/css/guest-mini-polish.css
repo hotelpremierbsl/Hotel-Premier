@@ -1,0 +1,82 @@
+/* Original coloured mini icons, refined without replacing their artwork. */
+body .guest-detail-emoji {
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 1.35em; width:1.35em; height:1.4em;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:1.16em; line-height:1; vertical-align:middle;
+}
+body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-main {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  white-space:normal; overflow:visible; text-overflow:clip; min-height:2.7em;
+}
+.guest-detail-label { min-width:0; line-height:1.35; text-wrap:balance; }
+body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-sub {
+  white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35;
+}
+body .amenity-cat-list li .amenity-bullet-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 24px; width:24px; height:26px; line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+body :is(.guarantee-icon,.route-icon-badge) {
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+body .veg-guarantee-icon { display:inline-flex; align-items:center; justify-content:center; min-width:26px; }
+@media (max-width:480px) {
+  body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill { padding:9px 7px; gap:4px; }
+  body:is(.theme-light,.theme-dark) #section-home .sanctuary-pill .pill-main { font-size:.78rem; }
+}
+
+/* Approved original-icon finish: restrained relief on existing holders only. */
+body {
+  --guest-icon-surface:linear-gradient(140deg,#fffef8,#eae2d5);
+  --guest-icon-border:rgba(158,128,77,.35);
+  --guest-icon-relief:inset 0 1px 0 rgba(255,255,255,.95),0 3px 7px rgba(51,39,25,.07);
+}
+body.theme-dark {
+  --guest-icon-surface:linear-gradient(140deg,#3c495a,#253243);
+  --guest-icon-border:rgba(201,172,116,.29);
+  --guest-icon-relief:inset 0 1px 0 rgba(255,255,255,.14),0 3px 7px rgba(8,13,21,.2);
+}
+body:is(.theme-light,.theme-dark) :is(#section-tariffs .guarantee-icon,#section-explore .route-icon-badge,#section-contact .contact-card-icon) {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; min-width:40px; flex:0 0 40px;
+  margin:0; padding:0; border-radius:12px;
+  border:1px solid var(--guest-icon-border);
+  background:var(--guest-icon-surface); box-shadow:var(--guest-icon-relief);
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:23px; line-height:1; text-shadow:0 1px 1px rgba(30,24,18,.06);
+}
+body:is(.theme-light,.theme-dark) #section-contact .contact-card-icon {
+  width:44px; height:44px; min-width:44px; flex-basis:44px;
+}
+body :is(.amenity-cat-icon,.amenity-bullet-icon,.enquiry-title-icon,.dish-detail-heading-icon,.veg-guarantee-icon) {
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-style:normal; line-height:1;
+}
+body .amenity-cat-list li .amenity-bullet-icon { font-size:18px; }
+body .amenity-cat-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:28px; flex:0 0 26px; font-size:20px;
+}
+body .amenity-cat-header { align-items:center; }
+body :is(.enquiry-title-icon,.dish-detail-heading-icon) { font-size:20px; }
+body .veg-guarantee-icon { font-size:21px; }
+@media (forced-colors:active) {
+  body:is(.theme-light,.theme-dark) :is(#section-tariffs .guarantee-icon,#section-explore .route-icon-badge,#section-contact .contact-card-icon) {
+    border-color:CanvasText; background:Canvas; box-shadow:none; text-shadow:none;
+  }
+}
+body #section-tariffs .guarantee-card { grid-template-columns:40px minmax(0,1fr); }
+
+/* Stay amenities: readable original artwork, with a reliable oral-care image. */
+body #section-stay .amenity-cat-list li {
+  min-height:34px; gap:11px; line-height:1.5; align-items:center;
+}
+body #section-stay .amenity-cat-list li .amenity-bullet-icon {
+  width:30px; height:30px; flex:0 0 30px; font-size:22px;
+}
+body #section-stay .amenity-cat-header { gap:10px; }
+body #section-stay .amenity-cat-icon { width:30px; height:32px; flex-basis:30px; font-size:23px; }
+body .amenity-oral-care-image { display:block; width:24px; height:24px; object-fit:contain; flex-shrink:0; }

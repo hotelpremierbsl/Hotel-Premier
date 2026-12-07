@@ -775,7 +775,7 @@ class HotelPremierApp {
       const activeTab = document.getElementById(activeTabId);
       if (activeTab) {
         activeTab.classList.add('active');
-        if (!window.HotelPremierNav) activeTab.scrollIntoView({ behavior: updateHash ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+        if (!window.HotelPremierNav) activeTab.scrollIntoView({ behavior: updateHash ? (window.HotelGuestScroll?.behavior()||'smooth') : 'auto', inline: 'center', block: 'nearest' });
       }
     }
 
@@ -1856,7 +1856,7 @@ class HotelPremierApp {
     setTimeout(() => {
       const activeChip = container.querySelector('.category-chip.active');
       if (activeChip) {
-        activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        window.HotelGuestScroll?.center(activeChip);
       }
     }, 60);
 
@@ -2334,7 +2334,7 @@ class HotelPremierApp {
         btn.classList.toggle('active', isMatch);
         btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
         if (isMatch) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          window.HotelGuestScroll?.center(btn);
         }
       });
     }
@@ -4873,13 +4873,13 @@ class HotelPremierApp {
       'ac-deluxe-queen': { maxExtra: 1, label: 'Signature Queen: Restricted capacity; accommodates max 1 extra person' }
     };
     const roomPolicy = roomCapacityMatrix[roomType] || { maxExtra: 1, label: 'Accommodates 1 extra person' };
-    const maxExtraPerRoom = roomPolicy.maxExtra;
+    const maxExtraPerRoom = Number.isInteger(roomCategory?.maxExtraBeds)?roomCategory.maxExtraBeds:roomPolicy.maxExtra;
     const extraBedLimit = Math.min(maxExtraPerRoom * roomsCount, Math.max(0, maxGroupGuests - roomsCount * 2));
     const maxGuests = Math.min(maxGroupGuests, roomsCount * 2 + extraBedLimit);
 
     const capacityBadge = document.getElementById('booking-room-capacity-badge');
     if (capacityBadge) {
-      capacityBadge.textContent = `${roomsCount} room${roomsCount > 1 ? 's' : ''} · Up to ${extraBedLimit} extra guest${extraBedLimit !== 1 ? 's' : ''} in total`;
+      capacityBadge.textContent = `${roomsCount} room${roomsCount > 1 ? 's' : ''} · ${roomsCount*2} guests in standard beds · Up to ${extraBedLimit} extra bed${extraBedLimit !== 1 ? 's' : ''}`;
     }
 
     const guestsCount = Math.min(maxGroupGuests, Math.max(roomsCount, Math.floor(Number(guestsField?.value) || roomsCount)));
@@ -4902,7 +4902,7 @@ class HotelPremierApp {
 
     const rates = {
       'ac-super-deluxe': { RO: 2400, CP: 2600, doubleRO: 2600, doubleCP: 3000, name: 'Premier Royale King' },
-      'ac-deluxe-queen': { RO: 2100, CP: 2300, doubleRO: 2400, doubleCP: 2700, name: 'Premier Signature Queen' },
+      'ac-deluxe-queen': { RO: 2100, CP: 2300, doubleRO: 2300, doubleCP: 2700, name: 'Premier Signature Queen' },
       'ac-deluxe-twin': { RO: 2100, CP: 2300, doubleRO: 2400, doubleCP: 2700, name: 'Premier Companion Twin' }
     };
 
@@ -4917,7 +4917,13 @@ class HotelPremierApp {
     const doubleRatePerNight = mealPlan === 'CP' ? selected.doubleCP : selected.doubleRO;
     const doubleRooms = Math.min(roomsCount, Math.max(0, guestsCount - roomsCount));
     const roomTariffPerNight = baseRatePerNight * (roomsCount - doubleRooms) + doubleRatePerNight * doubleRooms;
-    const extraBedRate = (mealPlan === 'CP') ? 500 : 300;
+    const extraBedRate = mealPlan==='CP'?(roomCategory?.tariff?.extraBedCP??500):(roomCategory?.tariff?.extraBed??300);
+    const requiredBeds=Math.max(0,guestsCount-roomsCount*2);
+    const missingBeds=Math.max(0,requiredBeds-extraBeds-childExtraBeds);
+    const extraOptions=document.getElementById('booking-extra-options');if(extraOptions&&missingBeds)extraOptions.open=true;
+    const extraStatus=document.getElementById('booking-extra-status');if(extraStatus)extraStatus.textContent=missingBeds?'Choose beds below':'Optional';
+    const rateHelp=document.getElementById('booking-extra-rate-help');if(rateHelp)rateHelp.textContent=mealPlan==='CP'?'₹'+extraBedRate+' per paid extra bed/night, including fixed-menu breakfast.':'₹'+extraBedRate+' per paid extra bed/night. Breakfast is not included.';
+    const allocation=document.getElementById('booking-summary-allocation');if(allocation)allocation.textContent=[roomsCount-doubleRooms>0?(roomsCount-doubleRooms)+' single-occupancy room'+(roomsCount-doubleRooms===1?'':'s'):'',doubleRooms>0?doubleRooms+' double-occupancy room'+(doubleRooms===1?'':'s'):''].filter(Boolean).join(' + ');
 
     const grossEstimate = (roomTariffPerNight + (extraBeds * extraBedRate)) * nights;
     const benefitDocs=window.HotelPublicContent?.data?.offers;
@@ -4939,7 +4945,7 @@ class HotelPremierApp {
       const row = document.getElementById('booking-summary-'+kind+'-row');
       const value = document.getElementById('booking-summary-'+kind+'-beds');
       if (row) row.hidden = count === 0;
-      if (value) value.textContent = count > 0 ? String(count) : '';
+      if (value) value.textContent = count > 0 ? (kind==='paid'?count+' × ₹'+extraBedRate+' × '+nights+' night'+(nights===1?'':'s'):String(count)) : '';
     }
     const arrivalEl = document.getElementById('booking-summary-arrival');
     if (arrivalEl) {
@@ -4950,34 +4956,33 @@ class HotelPremierApp {
       const arrivalRow=document.getElementById('booking-summary-arrival-row');
       if (arrivalRow) arrivalRow.hidden=!date;
     }
-    if (totalEl) {
+    if (totalEl && !valid) totalEl.textContent='Choose the required beds to see your estimate';
+    if (totalEl && valid) {
       totalEl.innerHTML = `
         <div class="booking-price-summary">
           <div>
-            <span class="booking-original-price">₹${grossEstimate.toLocaleString('en-IN')}</span>
+            ${directDiscount>0?'<span class="booking-original-price">₹'+grossEstimate.toLocaleString('en-IN')+'</span>':''}
             <span class="booking-final-price">₹ ${totalEstimate.toLocaleString('en-IN')}/-</span>
           </div>
-          <span class="booking-savings-note">
-            ₹${directDiscount.toLocaleString('en-IN')} direct-stay benefit
-          </span>
+          ${directDiscount>0?'<span class="booking-savings-note">₹'+directDiscount.toLocaleString('en-IN')+' direct-stay benefit</span>':''}
         </div>
       `;
     }
 
     const occupancyEl = document.getElementById('booking-summary-occupancy');
     if (occupancyEl) {
-      occupancyEl.textContent = valid ? '' : 'Adjust guests or extra beds to fit the selected rooms.';
+      occupancyEl.textContent = valid ? '' : missingBeds?'Choose '+missingBeds+' more paid or complimentary extra bed'+(missingBeds===1?'':'s')+' for '+guestsCount+' guests.':'The guest count exceeds this room selection. Choose more rooms or fewer guests.';
       occupancyEl.hidden = valid;
     }
     const sendButton=document.getElementById('booking-send-enquiry');
     if (sendButton) sendButton.disabled=!valid;
     const capacityHelp=document.getElementById('booking-capacity-help');
     if (capacityHelp) {
-      capacityHelp.textContent=valid ? '' : 'Adjust guests or extra beds to fit the selected rooms.';
+      capacityHelp.textContent=valid ? '' : missingBeds?'Choose '+missingBeds+' more paid or complimentary extra bed'+(missingBeds===1?'':'s')+' for '+guestsCount+' guests.':'The guest count exceeds this room selection. Choose more rooms or fewer guests.';
       capacityHelp.hidden=valid;
     }
 
-    return { totalEstimate, grossEstimate, directDiscount, selected, nights, roomsCount, guestsCount, maxRooms, maxGuests, valid, mealPlan, extraBeds, childExtraBeds };
+    return { totalEstimate, grossEstimate, directDiscount, selected, nights, roomsCount, guestsCount, maxRooms, maxGuests, valid, mealPlan, extraBeds, childExtraBeds, extraBedRate, doubleRooms };
   }
 
   dispatchConciergeBooking() {
@@ -5063,7 +5068,7 @@ class HotelPremierApp {
     msg += `👥 *Total Guests:* ${guestsCount}\n`;
     msg += `🍽️ *Plan:* ${estimate.mealPlan === 'CP' ? 'CP — Breakfast from a fixed menu; Terms & conditions apply. Speak to our staff for details.' : 'Room Only (RO)'}\n`;
     if (estimate.extraBeds > 0) {
-      msg += `🛏️ *Extra Beds:* ${estimate.extraBeds} Bed(s)\n`;
+      msg += `🛏️ *Extra Beds:* ${estimate.extraBeds} × ₹${estimate.extraBedRate}/night${estimate.mealPlan==='CP'?' (breakfast included)':''}\n`;
     }
     if (estimate.childExtraBeds > 0) {
       msg += `🧒 *Complimentary Extra Beds (ages 5–10 inclusive):* ${estimate.childExtraBeds}\nChildren's meals: please confirm charges separately.\n`;
