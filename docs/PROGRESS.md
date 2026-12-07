@@ -72,3 +72,6 @@ The owner clarified that logo birds belong only in the bottom/footer wordmark. R
 
 ## Complete footer bird artwork — 8 December 2026
 The owner reported that only one footer bird was visible. Replaced the offset crop of the full logo with a dedicated self-contained SVG view of the unchanged original bird group. Increased the displayed group to 64×39 and reserved footer clearance. Browser visually confirmed all four original birds on a 375px layout in light and dark modes. The top header remains unchanged. Public build and artwork rendering passed.
+
+## Mobile footer compatibility — 8 December 2026
+The owner still could not see the bird group on a mobile phone. Changed the footer to a direct transparent PNG of the unchanged original four-bird silhouette, with the existing gold finish baked into the image. This avoids mobile SVG image/mask differences entirely. Increased the displayed group to 72×44 for the smaller birds to remain distinguishable. A new unique asset address avoids reuse of the older artwork. Header unchanged. Build and transparent-image verification passed; actual affected phone verification remains with the owner.
