@@ -99,3 +99,7 @@ body.theme-dark .guest-enquiry-heading h2 { color:#edd3a1; }
 
 body #guest-enquiry-choices { inset:0; margin:auto; width:min(460px,calc(100% - 24px)); height:fit-content; }
 body #guest-enquiry-choices .modal-close-btn { color:var(--text,#202b38); background:var(--guest-icon-surface); border:1px solid var(--guest-icon-border); flex-shrink:0; }
+
+/* Direct artwork avoids nested SVG/mask compatibility differences on mobile. */
+body:is(.theme-light,.theme-dark) .footer-brand-birds { width:72px; height:44px; min-width:72px; min-height:44px; background:transparent url('../icons/premier-footer-birds-v2.png') center / contain no-repeat; mask:none; -webkit-mask:none; filter:none; }
+body .footer-brand-wordmark { padding-top:48px; }
