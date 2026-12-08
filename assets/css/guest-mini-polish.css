@@ -106,3 +106,8 @@ body .footer-wordmark-start { grid-column:1; grid-row:2; }
 body .footer-brand-m { grid-column:2; grid-row:2; }
 body .footer-wordmark-end { grid-column:3; grid-row:2; }
 body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:1; justify-self:center; align-self:end; display:block; position:static; width:72px; height:44px; min-width:72px; min-height:44px; max-width:none; object-fit:contain; transform:none; background:none; mask:none; -webkit-mask:none; filter:none; }
+
+#room-concierge-content { max-width:760px; margin:0 auto; padding:24px; background:var(--surface); border:1px solid var(--border); border-radius:18px; color:var(--text); }
+#room-concierge-content h3 { margin-top:0; font-family:var(--font-royal); }
+#room-concierge-content li { margin:10px 0; line-height:1.5; }
+#room-concierge-content .guest-network-actions { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }

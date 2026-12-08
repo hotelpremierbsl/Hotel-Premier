@@ -81,3 +81,9 @@ Owner screenshot showed only the bottom bird despite current assets being deploy
 
 ## Approved universal brand image — 8 December 2026
 Applied the owner-approved enlarged identity to sharing metadata, browser favicons, iPhone touch icon and PWA/shortcut icons. Same approved image throughout, with maskable crop protection. New versioned asset names and updated legacy icon files replace the P crest without modifying the website header/footer or stable URLs. See BRAND-IMAGE.md for the approved prompt, exports and verification.
+
+## Permanent room QR restoration — 8 December 2026
+
+Separated the public owner-verified room register from the unconfigured secure Wi-Fi backend, which had prevented room selection in QR Studio. Added the 14 verified room IDs/categories in public settings, validated category references, room concierge actions, six section destinations and fixed permanent-domain QR generation. Existing reception and restaurant link formats remain unchanged. Retired-room records retain a reception fallback instead of reusing IDs.
+
+Prepared an offline export script for 22 public destinations with raw SVG/PNG, approved-brand print cards, A5 HTML and an exact destination manifest. Generated artifacts stay outside Git in .cache. All 97 regression suites and standard public build checks passed (0 errors, 0 warnings). Phone-camera and physical print acceptance remain manual. No private backups, Wi-Fi credentials, router/POS settings, DNS or release-gate settings were changed. See PERMANENT-QRS.md.
