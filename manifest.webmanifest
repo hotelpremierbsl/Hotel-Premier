@@ -17,19 +17,19 @@
   ],
   "icons": [
     {
-      "src": "assets/icons/icon-192.png",
+      "src": "assets/icons/premier-universal-192-v1.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-512.png",
+      "src": "assets/icons/premier-universal-512-v1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-maskable-512.png",
+      "src": "assets/icons/premier-universal-maskable-512-v1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -59,7 +59,7 @@
       "url": "./?section=dine",
       "icons": [
         {
-          "src": "assets/icons/icon-192.png",
+          "src": "assets/icons/premier-universal-192-v1.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -72,7 +72,7 @@
       "url": "./?section=home",
       "icons": [
         {
-          "src": "assets/icons/icon-192.png",
+          "src": "assets/icons/premier-universal-192-v1.png",
           "sizes": "192x192",
           "type": "image/png"
         }

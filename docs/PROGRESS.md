@@ -78,3 +78,6 @@ The owner still could not see the bird group on a mobile phone. Changed the foot
 
 ## iPhone screenshot clipping correction — 8 December 2026
 Owner screenshot showed only the bottom bird despite current assets being deployed. Previous mask/image replacement left the artwork nested inside the glossy text span. Changed footer structure to three text cells and a separate direct IMG in its own 44px grid row above M, outside all text-clipping ancestors. Preview confirmed all four birds, loaded direct image, no mask and no background-clip:text ancestor at 375px. Header unchanged. Build and HTML validation passed. Actual affected iPhone must still confirm the visual result.
+
+## Approved universal brand image — 8 December 2026
+Applied the owner-approved enlarged identity to sharing metadata, browser favicons, iPhone touch icon and PWA/shortcut icons. Same approved image throughout, with maskable crop protection. New versioned asset names and updated legacy icon files replace the P crest without modifying the website header/footer or stable URLs. See BRAND-IMAGE.md for the approved prompt, exports and verification.
