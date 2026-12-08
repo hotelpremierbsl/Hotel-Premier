@@ -2595,20 +2595,20 @@ class HotelPremierAdmin {
     container.innerHTML = `
       <div class="qr-studio-layout">
         <h4>Guest QR & Network Studio</h4>
-        <p>Three clear destinations. Website QR codes never contain Wi-Fi passwords.</p>
-        <div class="guest-network-notice"><strong>Network activation pending</strong>
-          <p>No routers or POS settings have been changed. The five-router survey, actual room register, secure backend and isolation tests are required before guest access is enabled.</p>
+        <p>Permanent website links for reception, dining, every verified room and hotel sections. Content updates do not change these QR destinations.</p>
+        <details class="guest-network-notice"><summary>Guest Wi-Fi setup — separate from website QRs</summary>
+          <p>Website and room QRs work independently. Guest Wi-Fi still requires verified equipment, a secure service and isolation tests; no routers or POS settings have been changed.</p>
           <p>HOTEL PREMIER GUEST is a proposed identity, not a verified network. The local Admin PIN cannot authorize server-side credential changes.</p>
           <details><summary>Equipment checklist & secure activation plan</summary><p>Record each router’s model, operating mode, SSIDs, LAN address and DHCP role; map verified room and restaurant coverage. Back up the existing configuration, document POS connectivity and prepare a rollback plan. Test guest isolation and POS communication on one noncritical network before requesting approval for any live router change. Keep administrator passwords outside this PWA.</p><ul id="qr-network-area-checklist"></ul><p>These are coverage areas, not activated guest networks. Verify each guest assignment before issuing its separate Wi-Fi connection QR. Website cards continue to open the PWA without connecting a phone to Wi-Fi.</p></details>
-        </div>
+        </details>
         <div class="qr-studio-fields">
-          <label>QR destination<select id="qr-table-select" class="form-select"><option value="restaurant">Restaurant Table → Food Menu (Direct)</option><option value="room">Hotel Room → Home & Concierge</option><option value="reception">Reception / General → Home</option></select></label>
+          <label>QR destination<select id="qr-table-select" class="form-select"><option value="restaurant">Restaurant Table → Food Menu (Direct)</option><option value="room">Room → Personal Concierge</option><option value="reception">Reception / General → Home</option><option value="stay">Rooms &amp; Stays</option><option value="tariffs">Tariff</option><option value="events">Group &amp; Events</option><option value="explore">Explore &amp; Directions</option><option value="reviews">Reviews</option><option value="contact">Contact</option></select></label>
           <label>Verified room<select id="qr-room-select" class="form-select" disabled><option value="">Awaiting verified room register</option></select></label>
-          <label>Public HTTPS PWA address<input id="qr-target-url" class="form-input" type="url" spellcheck="false"></label>
+          <label>Public HTTPS PWA address<input id="qr-target-url" class="form-input" type="url" spellcheck="false" readonly></label>
         </div>
         <p id="qr-studio-status" role="status"></p>
         <div id="standee-print-card" class="qr-print-card">
-          <div class="qr-card-masthead"><img height="207" width="451" class="qr-brand" src="assets/img/premier-original-logo.png" alt="Hotel Premier · A home in Bhusawal"></div>
+          <div class="qr-card-masthead"><img height="1200" width="1200" class="qr-brand" src="assets/img/brand/hotel-premier-universal-v1.jpg" alt="Hotel Premier · A home in Bhusawal"></div>
           <div class="qr-card-content"><span class="qr-card-eyebrow" id="qr-card-place">SCAN & DISCOVER</span>
           <h4 id="qr-standee-label"></h4><div id="qr-canvas-holder"></div>
           <p id="qr-card-instructions">Scan to discover Hotel Premier.</p>
@@ -2622,14 +2622,14 @@ class HotelPremierAdmin {
     (window.HotelGuestNetwork?.getAreas() || []).forEach(area => {
       const row = document.createElement('li'); row.textContent = area.label + ' · Awaiting verification'; areaChecklist.append(row);
     });
-    document.getElementById('qr-target-url').value = localStorage.getItem('hotel_premier_custom_qr_domain') || 'https://hotelpremier.in/';
+    document.getElementById('qr-target-url').value = 'https://hotelpremier.in/';
     const roomSelect = document.getElementById('qr-room-select');
     const refreshRooms = () => {
       const current = roomSelect.value; roomSelect.replaceChildren();
-      const rooms = window.HotelGuestNetwork?.getRooms() || [];
+      const rooms = (window.HotelGuestNetwork?.getRooms() || []).filter(room => room.active !== false);
       const blank = document.createElement('option'); blank.value = ''; blank.textContent = rooms.length ? 'Select verified room' : 'Awaiting verified room register'; roomSelect.append(blank);
       rooms.forEach(room => { const option = document.createElement('option'); option.value = room.id; option.textContent = room.label + ' · ' + room.category; roomSelect.append(option); });
-      roomSelect.value = current; this.generateTableQR();
+      roomSelect.value = rooms.some(room => room.id === current) ? current : (rooms[0]?.id || ''); this.generateTableQR();
     };
     document.getElementById('qr-table-select').addEventListener('change', () => this.generateTableQR());
     roomSelect.addEventListener('change', () => this.generateTableQR());
@@ -2640,6 +2640,7 @@ class HotelPremierAdmin {
     this.qrRegisterListener = () => { if (container.isConnected) refreshRooms(); };
     window.addEventListener('premier-room-register-updated', this.qrRegisterListener);
     refreshRooms();
+    window.HotelGuestNetwork?.load().then(() => { if (container.isConnected) refreshRooms(); });
   }
 
   onCustomDomainInput(value) {
@@ -2657,6 +2658,7 @@ class HotelPremierAdmin {
     const host = document.getElementById('qr-canvas-holder');
     if (!select || !host) return;
     const type = select.value;
+    const details = { stay:['ROOMS & STAYS','Stay at Hotel Premier','Scan to explore our rooms and amenities.'], tariffs:['PUBLISHED TARIFF','Suites Tariff & Plans','Scan to view room-only and breakfast plans.'], events:['GATHER & CELEBRATE','Group Stays & Celebrations','Scan for group stay and restaurant event enquiries.'], explore:['EXPLORE BHUSAWAL','Find Your Way to Premier','Scan for directions and local highlights.'], reviews:['YOUR PREMIER EXPERIENCE','Guest Reviews','Scan to read and share your experience.'], contact:['HERE TO HELP','Contact Hotel Premier','Scan for reception and enquiry options.'] };
     const room = document.getElementById('qr-room-select');
     if (room) room.disabled = type !== 'room';
     const status = document.getElementById('qr-studio-status');
@@ -2667,11 +2669,14 @@ class HotelPremierAdmin {
     host.replaceChildren(); this.currentGuestQR = null;
     if (title) title.textContent = type === 'restaurant' ? 'Pride Pure Veg AC Restaurant' : type === 'room' ? 'Hotel Premier · Room Guest' : 'Welcome to Hotel Premier';
     if (help) help.textContent = type === 'restaurant' ? 'Scan to explore the culinary collection.' : type === 'room' ? 'Scan for room amenities, stays and dining.' : 'Scan for rooms, dining and hotel enquiries.';
+    const selectedRoom = window.HotelGuestNetwork?.getRooms().find(record => record.id === room?.value);
+    if (type === 'room' && selectedRoom && title) title.textContent = selectedRoom.label + ' · ' + selectedRoom.category;
+    if (details[type]) { if (place) place.textContent = details[type][0]; if (title) title.textContent = details[type][1]; if (help) help.textContent = details[type][2]; }
     try {
       if (!window.HotelGuestNetwork) throw Error('Please reload the updated QR tools.');
       const url = window.HotelGuestNetwork.destination(document.getElementById('qr-target-url').value.trim(), type, room?.value);
-      window.HotelGuestNetwork.renderQR(host, url); this.currentGuestQR = url;
-      if (status) status.textContent = 'Website QR ready. Check the destination on a phone before printing.';
+      window.HotelGuestNetwork.renderQR(host, url, { size: 768 }); this.currentGuestQR = url;
+      if (status) status.textContent = 'Permanent QR ready: ' + url + ' — future content updates use this same link.';
     } catch (error) {
       if (status) status.textContent = error.message;
       host.textContent = 'QR unavailable until the destination is verified.';
@@ -2684,7 +2689,7 @@ class HotelPremierAdmin {
   downloadQRImage() {
     const qrHolder = document.getElementById('qr-canvas-holder');
     const tableSelect = document.getElementById('qr-table-select');
-    const label = tableSelect ? tableSelect.value.replace(/[^a-zA-Z0-9]/g, '_') : 'hotel_premier_qr';
+    const label = (tableSelect ? tableSelect.value.replace(/[^a-zA-Z0-9]/g, '_') : 'hotel_premier_qr') + (tableSelect?.value === 'room' ? '_' + document.getElementById('qr-room-select').value : '');
 
     if (!qrHolder) return;
 
@@ -2692,7 +2697,7 @@ class HotelPremierAdmin {
     if (canvas) {
       // Include a quiet zone in the PNG, not only in its HTML wrapper.
       const printable = document.createElement('canvas');
-      const margin = 28;
+      const margin = Math.max(28, Math.ceil(canvas.width / 8));
       printable.width = canvas.width + margin * 2; printable.height = canvas.height + margin * 2;
       const context = printable.getContext('2d');
       context.fillStyle = 'white'; context.fillRect(0, 0, printable.width, printable.height);

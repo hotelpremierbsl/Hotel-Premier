@@ -525,3 +525,6 @@ body.theme-dark .crm-quick-hub-banner {
   color: var(--accent);
   margin-top: 2px;
 }
+
+/* Permanent QR cards retain the approved universal artwork without colour filters. */
+body .qr-print-card img.qr-brand { width:150px; height:150px; object-fit:contain; filter:none; }

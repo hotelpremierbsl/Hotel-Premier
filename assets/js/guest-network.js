@@ -1,5 +1,6 @@
 /* Guest QR and Wi-Fi presentation only. This module never configures a router.
- * No SSIDs, passwords, management addresses or room assignments belong here.
+ * Public room IDs come from the owner-verified content register, independently of Wi-Fi.
+ * No SSIDs, passwords or management addresses belong here.
  * Provision the HTTPS service described in GUEST-NETWORK-SETUP.md before activation. */
 (() => {
   'use strict';
@@ -52,10 +53,12 @@
       url.searchParams.set('entry', 'restaurant');
       url.hash = 'menu';
     } else if (type === 'room') {
-      if (!roomId(room) || !rooms.some(record => record.id === room && record.verified === true)) throw Error('Choose a verified room before creating its QR.');
+      if (!roomId(room) || !rooms.some(record => record.id === room && record.verified === true && record.active !== false)) throw Error('Choose a verified room before creating its QR.');
       url.searchParams.set('entry', 'room');
       url.searchParams.set('room', room);
       url.hash = 'concierge';
+    } else if (['stay', 'tariffs', 'events', 'explore', 'reviews', 'contact'].includes(type)) {
+      url.searchParams.set('entry', type); url.hash = type;
     } else {
       url.searchParams.set('entry', 'home');
       url.hash = 'home';
@@ -80,7 +83,7 @@
     return data.rooms.map(r => {
       if (!roomId(r.id) || !plain(r.label) || !r.label || !plain(r.category) || !r.category || r.verified !== true || ids.has(r.id)) throw Error('Unverified room register.');
       ids.add(r.id);
-      return { id: r.id, label: r.label, category: r.category, verified: true };
+      return { id: r.id, label: r.label, category: r.category, categoryId: r.categoryId || '', verified: true, active: r.active !== false };
     });
   }
   function validateAccess(data) {
@@ -100,11 +103,12 @@
   function node(tag, text, cls) {
     const el = document.createElement(tag); if (text) el.textContent = text; if (cls) el.className = cls; return el;
   }
-  function renderQR(host, payload) {
+  function renderQR(host, payload, { size = 220 } = {}) {
     host.replaceChildren();
     if (!window.QRCode) { host.append(node('p', 'QR unavailable. Please use the manual instructions.')); return; }
     // Local rendering only. Never send connection information to an external QR image API.
-    new window.QRCode(host, { text: payload, width: 220, height: 220, colorDark: '#111111', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M });
+    if (!Number.isInteger(size) || size < 128 || size > 1024) throw Error('Invalid QR resolution.');
+    new window.QRCode(host, { text: payload, width: size, height: size, colorDark: '#111111', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M });
   }
   function closeWifi() {
     state.generation++;
@@ -213,15 +217,28 @@
     const host = document.getElementById('room-concierge-content'); if (!host) return;
     const room = state.rooms.find(r => r.id === currentRoom()); host.replaceChildren();
     if (!room) { host.append(node('p', settings.apiBase ? 'This room QR has not been verified. Please ask reception for your room’s concierge link. No room or network assignment is assumed.' : 'Room concierge and Guest Wi-Fi are not available here yet. Please contact reception for assistance.', 'guest-network-notice')); return; }
-    host.append(node('h3', room.label), node('p', room.category));
-    const wifi = node('button', 'Guest Wi-Fi', 'btn-primary'); wifi.type = 'button'; wifi.addEventListener('click', () => showWifi('room', room.id)); host.append(wifi);
+    const category = window.HOTEL_PREMIER_HOTEL_DATA?.roomCategories?.find(item => item.id === room.categoryId);
+    host.append(node('h3', room.label), node('p', category?.name || room.category));
+    if (room.active === false) { host.append(node('p', 'Please contact reception for assistance with this room. Your original QR link remains valid.', 'guest-network-notice')); return; }
+    if (category?.features?.length) { const list = node('ul'); for (const feature of category.features) list.append(node('li', feature)); host.append(list); }
+    const actions = node('div', '', 'guest-network-actions');
+    const menu = node('button', 'Restaurant Menu', 'btn-primary'); menu.type = 'button'; menu.addEventListener('click', () => window.app?.switchSection('section-dine')); actions.append(menu);
+    const info = window.HotelPublicContent?.data?.settings?.hotelInfo;
+    if (info?.phones?.[0]) { const call = node('a', 'Call Reception', 'btn-secondary'); call.href = 'tel:' + info.phones[0].replace(/[^+0-9]/g, ''); actions.append(call); }
+    if (settings.apiBase) { const wifi = node('button', 'Guest Wi-Fi', 'btn-secondary'); wifi.type = 'button'; wifi.addEventListener('click', () => showWifi('room', room.id)); actions.append(wifi); }
+    host.append(actions);
     host.append(node('p', 'Browse the culinary collection for dining, or contact reception for assistance. Requests remain subject to staff confirmation.'));
   }
   async function load() {
-    try { state.rooms = validateRooms(await request('rooms')); state.loaded = true; } catch (_) { state.rooms = []; state.loaded = false; }
+    const publicRooms = window.HotelPublicContent?.data?.settings?.qrRooms;
+    try {
+      state.rooms = validateRooms(Array.isArray(publicRooms) ? { rooms: publicRooms } : await request('rooms'));
+      state.loaded = true;
+    } catch (_) { state.rooms = []; state.loaded = false; }
     renderConcierge();
     window.dispatchEvent(new Event('premier-room-register-updated'));
   }
+  window.addEventListener('hp-public-content-ready', load);
   document.addEventListener('visibilitychange', () => { if (document.hidden) closeWifi(); });
   window.addEventListener('pagehide', closeWifi);
   window.HotelGuestNetwork = Object.freeze({ resolve, destination, validateRooms, validateAccess, wifiPayload, renderQR, showWifi, openWifi, closeWifi, accessPath, renderConcierge, load, getAreas: () => areas.map(area => ({ ...area })), getRooms: () => state.rooms.map(r => ({ ...r })), configured: () => Boolean(settings.apiBase) });

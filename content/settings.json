@@ -365,5 +365,119 @@
     "facebook": "",
     "instagram": "",
     "youtube": ""
-  }
+  },
+  "qrRooms": [
+    {
+      "id": "101",
+      "label": "Room 101",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "102",
+      "label": "Room 102",
+      "categoryId": "ac-deluxe-queen",
+      "category": "Premier Signature Queen",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "103",
+      "label": "Room 103",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "104",
+      "label": "Room 104",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "105",
+      "label": "Room 105",
+      "categoryId": "ac-deluxe-queen",
+      "category": "Premier Signature Queen",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "106",
+      "label": "Room 106",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "201",
+      "label": "Room 201",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "202",
+      "label": "Room 202",
+      "categoryId": "ac-deluxe-queen",
+      "category": "Premier Signature Queen",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "203",
+      "label": "Room 203",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "204",
+      "label": "Room 204",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "205",
+      "label": "Room 205",
+      "categoryId": "ac-deluxe-queen",
+      "category": "Premier Signature Queen",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "206",
+      "label": "Room 206",
+      "categoryId": "ac-deluxe-twin",
+      "category": "Premier Companion Twin",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "302",
+      "label": "Room 302",
+      "categoryId": "ac-super-deluxe",
+      "category": "Premier Royale King",
+      "verified": true,
+      "active": true
+    },
+    {
+      "id": "310",
+      "label": "Room 310",
+      "categoryId": "ac-super-deluxe",
+      "category": "Premier Royale King",
+      "verified": true,
+      "active": true
+    }
+  ]
 }
