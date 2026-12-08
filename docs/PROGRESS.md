@@ -87,3 +87,13 @@ Applied the owner-approved enlarged identity to sharing metadata, browser favico
 Separated the public owner-verified room register from the unconfigured secure Wi-Fi backend, which had prevented room selection in QR Studio. Added the 14 verified room IDs/categories in public settings, validated category references, room concierge actions, six section destinations and fixed permanent-domain QR generation. Existing reception and restaurant link formats remain unchanged. Retired-room records retain a reception fallback instead of reusing IDs.
 
 Prepared an offline export script for 22 public destinations with raw SVG/PNG, approved-brand print cards, A5 HTML and an exact destination manifest. Generated artifacts stay outside Git in .cache. All 97 regression suites and standard public build checks passed (0 errors, 0 warnings). Phone-camera and physical print acceptance remain manual. No private backups, Wi-Fi credentials, router/POS settings, DNS or release-gate settings were changed. See PERMANENT-QRS.md.
+
+## Approved branded startup loader - 9 December 2026
+
+Implemented the owner-approved refined light/dark loading identity on codex/branded-startup-loader: original bird silhouette above M, polished gold wordmark, restrained light pass and clear status. Self-contained system-font styling follows the early saved/system theme. The loader ends on actual application readiness with no forced minimum display time. It does not change QR URLs, routing or page scroll settings.
+
+Startup now catches failures across public content, app construction, app readiness and final hydration. A 12-second watchdog offers a translated Retry action if loading stalls; a late successful load still dismisses the recovery state. Temporary keyboard inert states are released at readiness, pre-existing inert states are preserved, reduced motion removes transitions, and cached-page return restarts the watchdog only while needed. English, Hindi and Marathi preference text is supported without reading private CRM data.
+
+Validation: 98/98 regression suites passed. Standard build/public checks passed with 0 errors and 0 warnings. Local browser checks confirmed restaurant QR entry, mobile refresh, no leftover loader/inert states or console errors, light/dark styling at 375px, and no overlap at 812x375 landscape. Retry reload and late completion were exercised in a local-only inspection page. That page is excluded from source and removed by the final build. Physical iPhone/Android acceptance remains manual.
+
+Prepared locally only. No push, PR, deployment, DNS, release-gate, production setting or private Admin data change is authorized by this checkpoint. Await owner publishing approval.

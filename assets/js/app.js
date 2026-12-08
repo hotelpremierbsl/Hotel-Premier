@@ -5417,13 +5417,17 @@ class HotelPremierApp {
 // Global bootstrap
 async function initializeHotelPremierApp() {
   const startup=document.getElementById('content-startup-status');
-  try{if(window.HotelContentReady)await window.HotelContentReady;}catch(_){if(startup)startup.textContent='Content could not load. Please reconnect and refresh.';return;}
-  if (!window.app) {
-    window.app = new HotelPremierApp();
+  try {
+    if(window.HotelContentReady)await window.HotelContentReady;
+    if (!window.app) window.app = new HotelPremierApp();
     await window.app.ready;
     await window.HotelPublicContent?.afterStartup?.();
-    if(startup)startup.remove();
     document.documentElement.setAttribute('data-app-state','ready');
+    if(window.HotelStartup)window.HotelStartup.complete();
+    else if(startup)startup.remove();
+  } catch (_) {
+    if(window.HotelStartup)window.HotelStartup.fail();
+    else if(startup)startup.textContent='Content could not load. Please reconnect and refresh.';
   }
 }
 
