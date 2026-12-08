@@ -18,6 +18,8 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="assets/css/startup-loader.css?v=1.0.0">
+  <script src="assets/js/startup-loader.js?v=1.0.0" defer></script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -101,7 +103,20 @@
   <script src="assets/js/public-reviews.js?v=22.119" defer></script>
 </head>
 <body>
-<div id="content-startup-status" role="status" style="padding:12px;text-align:center">Loading Hotel Premier…</div>
+<div id="content-startup-status" aria-label="Hotel Premier welcome" aria-busy="true" data-state="loading">
+  <div class="startup-center">
+    <span class="startup-eyebrow" data-startup-welcome>WELCOME TO</span>
+    <div class="startup-wordmark" aria-label="Hotel Premier">
+      <span class="startup-gold" aria-hidden="true">HOTEL PRE</span><span class="startup-letter-m" aria-hidden="true"><img class="startup-birds" src="assets/icons/premier-footer-birds-v2.png" alt="" width="256" height="154"><span class="startup-gold">M</span></span><span class="startup-gold" aria-hidden="true">IER</span>
+    </div>
+    <p class="startup-tagline">A HOME IN BHUSAWAL</p>
+    <div class="startup-line" aria-hidden="true"></div>
+    <p class="startup-message" role="status" aria-live="polite" data-startup-message>Preparing your Premier experience</p>
+    <button class="startup-retry" type="button" data-startup-retry hidden>Try again</button>
+  </div>
+  <div class="startup-footer"><span data-startup-stays>REFINED STAYS</span><span data-startup-dining>PURE VEG CUISINE</span></div>
+</div>
+<noscript><style>#content-startup-status{display:none}</style><p>Enable JavaScript to use the interactive menu and enquiries.</p></noscript>
 
   <!-- ==================== LUXURY APP HEADER ==================== -->
   <header class="app-header">
