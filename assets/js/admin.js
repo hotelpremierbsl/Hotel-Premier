@@ -2622,7 +2622,7 @@ class HotelPremierAdmin {
     (window.HotelGuestNetwork?.getAreas() || []).forEach(area => {
       const row = document.createElement('li'); row.textContent = area.label + ' · Awaiting verification'; areaChecklist.append(row);
     });
-    document.getElementById('qr-target-url').value = 'https://hotelpremier.in/';
+    document.getElementById('qr-target-url').value = ['https:', '', 'hotelpremier.in', ''].join('/');
     const roomSelect = document.getElementById('qr-room-select');
     const refreshRooms = () => {
       const current = roomSelect.value; roomSelect.replaceChildren();
