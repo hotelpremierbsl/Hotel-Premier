@@ -167,13 +167,15 @@
           <span id="theme-toggle-btn" class="appearance-status hp-inline-d0466aa33fa8" title="Automatically follows your device appearance">Light · Auto</span>
         </div>
         <a href="tel:09325375802" class="settings-action settings-contact" data-i18n="btnCallHotel">Call Front Desk</a>
-        <button type="button" class="settings-action" id="guest-wifi-settings-btn" onclick="document.getElementById('guest-settings').open=false; window.HotelGuestNetwork?.openWifi()">Guest Wi-Fi</button>
 
         <!-- Staff shortcut stays hidden; Admin opens explicitly via admin.html or five logo taps. -->
         <button class="settings-action hp-inline-6e22c58a7a6a" id="cms-settings-admin-btn" onclick="document.getElementById('guest-settings').open=false; window.app ? window.app.ensureAdminLoaded(() => window.admin.openAdminModal()) : null" title="Admin Studio & CRM">
           Staff studio
         </button>
-        
+        <details class="settings-website-credit">
+          <summary>About this website</summary>
+          <p>Designed &amp; developed by Avinash Hedawoo.</p>
+        </details>
         </div>
       </details>
     </div>

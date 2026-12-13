@@ -5,7 +5,7 @@
 (() => {
   'use strict';
   const settings = Object.freeze({ apiBase: '' }); // Unconfigured intentionally; no paid service is enabled.
-  const state = { rooms: [], loaded: false, generation: 0 };
+  const state = { rooms: [], loaded: false, generation: 0, invitationChecked: false };
   // Public area labels only. Network identities and approved assignments stay on the service.
   const areas = Object.freeze([
     { id: 'lobby', label: 'Lobby / reception' },
@@ -213,6 +213,41 @@
     const params = new URLSearchParams(window.location.search);
     return params.get('room') || (params.get('src') || '').replace(/^room\s+/i, '');
   }
+  async function offerWifiForQr() {
+    if (!settings.apiBase || state.invitationChecked || document.hidden) return;
+    const params = new URLSearchParams(window.location.search);
+    const entry = (params.get('entry') || '').toLowerCase();
+    const context = entry === 'room' ? 'room' : entry === 'restaurant' ? 'restaurant' :
+      ['home', 'reception'].includes(entry) ? 'lobby' : null;
+    if (!context || params.has('staff')) return;
+    let path;
+    try { path = accessPath(context, currentRoom()); } catch (_) { return; }
+    state.invitationChecked = true;
+    try {
+      // The guest gateway must verify a current onsite invitation; a URL alone cannot prove presence.
+      const eligibility = await request(path.replace('guest-access?', 'guest-eligibility?'));
+      if (eligibility.status !== 'active' || eligibility.onPremises !== true || document.hidden ||
+          document.querySelector('dialog[open], .modal-backdrop.active')) return;
+      const dialog = node('dialog', '', 'guest-network-dialog');
+      const title = node('h2', 'Connect to Hotel Wi-Fi?');
+      title.id = 'guest-wifi-invitation-title';
+      dialog.setAttribute('aria-labelledby', title.id);
+      const actions = node('div', '', 'guest-network-actions');
+      const join = node('button', 'Connect now', 'btn-primary');
+      const later = node('button', 'Maybe later', 'btn-secondary');
+      join.type = later.type = 'button';
+      join.addEventListener('click', () => {
+        dialog.close();
+        showWifi(context, currentRoom());
+      });
+      later.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => dialog.remove(), { once: true });
+      actions.append(join, later);
+      dialog.append(title, node('p', 'Enjoy complimentary guest internet during your visit. Your phone will ask you to confirm joining.'), actions);
+      document.body.append(dialog);
+      dialog.showModal();
+    } catch (_) { /* Guest browsing continues if an onsite invitation is unavailable. */ }
+  }
   function renderConcierge() {
     const host = document.getElementById('room-concierge-content'); if (!host) return;
     const room = state.rooms.find(r => r.id === currentRoom()); host.replaceChildren();
@@ -237,6 +272,7 @@
     } catch (_) { state.rooms = []; state.loaded = false; }
     renderConcierge();
     window.dispatchEvent(new Event('premier-room-register-updated'));
+    void offerWifiForQr();
   }
   window.addEventListener('hp-public-content-ready', load);
   document.addEventListener('visibilitychange', () => { if (document.hidden) closeWifi(); });

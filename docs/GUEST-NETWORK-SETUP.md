@@ -1,0 +1,11 @@
+# Guest Wi-Fi setup
+
+The printed reception, restaurant and room website links are permanent. A website QR opens the appropriate hotel page. A separate Wi-Fi QR encodes the verified guest network and can trigger the phone's own join confirmation.
+
+The guest invitation is disabled until a verified HTTPS gateway is configured in `assets/js/guest-network.js`. After a recognized QR entry, the app checks `guest-eligibility?location=...` (with a verified room ID where applicable). The gateway must return `{ "status": "active", "onPremises": true }` only for a verified, current on-site invitation. The printed URL, browser location and IP address alone are insufficient evidence. The endpoint must use a locally controlled, short-lived invitation or equivalent trusted network evidence. The page displays Connect now and Maybe later only after this check succeeds. Connect now shows native QR/manual join instructions. Use the existing verified `guest-access` contract for network credentials. Both endpoints must send JSON and Cache-Control: no-store.
+
+The current five wired routers and all POS routing must be documented before changes. Confirm models, firmware, AP/router mode, LAN and DHCP, guest SSID and VLAN capabilities, access-point uplinks and POS connectivity. Never use the operational SSIDs as guest networks unless isolation is verified.
+
+Preferred design: a separate guest network with a guest VLAN or equivalent isolated routing, internet-only firewall rules and a gateway captive portal with reauthentication after a guest leaves. A timeout or a disconnect event from the access-point/controller can expire internet access. A phone may still remember the SSID and reconnect to the radio when it returns; a website cannot force its Wi-Fi profile to be forgotten. Apple devices can disable Auto-Join manually and Android behaviour varies by device. Configure portal sessions and test actual roaming/disconnect behaviour on the installed hardware.
+
+If the current equipment cannot isolate guest traffic, keep the service disabled and request the router inventory and a safe network plan. Do not collect router credentials in the public app. Test on a noncritical network, back up router settings, verify POS and billing access, verify guest isolation and internet, and obtain administrator approval before changing production networking.
