@@ -120,3 +120,30 @@ body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:
 }
 .settings-website-credit summary { cursor: pointer; padding: 4px 0; }
 .settings-website-credit p { margin: 6px 0 0; font-size: inherit; }
+.settings-developer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #146b43;
+  color: #fff;
+  text-decoration: none;
+}
+.settings-developer-whatsapp:focus-visible { outline: 2px solid var(--accent, #b58a42); outline-offset: 3px; }
+.menu-item-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  margin-top: 4px;
+  font-family: var(--font-sans, system-ui);
+  font-size: .66rem;
+  line-height: 1.35;
+  color: var(--text-muted, var(--text));
+}
+.menu-item-tag { font-weight: 650; overflow-wrap: anywhere; }
+.menu-item-tag.menu-arrival-label { margin: 0; }
+.detail-option-tags { display: contents; }
+.workspace-labels p { margin: 0 0 8px; font-size: .8rem; }

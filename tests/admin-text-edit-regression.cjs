@@ -19,5 +19,14 @@ const status={},button={},form={dataset:{},elements:{namedItem:key=>inputs[key]}
  const app=Object.create(c.window.App.prototype);app.menuData=[{...child,tags:['new-arrival']},group];
  app.currentLang='en';assert.equal(app.newArrivalLabel(group),'Fresh to the Menu');assert.equal(app.newArrivalLabel(group,{name:values.name}),'Fresh to the Menu');assert.equal(app.newArrivalLabel(group,{name:'Different'}),'');
  app.currentLang='hi';assert.equal(app.newArrivalLabel(group),'मेन्यू में नया');app.currentLang='mr';assert.equal(app.newArrivalLabel(group),'मेनूमध्ये नवीन');
+ app.currentLang='en';
+ const taggedGroup={id:'tag-group',tags:['chef-special'],variants:[{id:'tag-a',name:'First',tags:['spicy','bestseller']},{id:'tag-b',name:'Second',tags:['sweet']}]};
+ app.menuData=[taggedGroup,{id:'tag-a',groupedUnder:'tag-group',tags:['new-arrival']}];
+ assert.match(app.menuTagMarkup(taggedGroup,taggedGroup.variants[0]),/Fresh to the Menu/);
+ assert.match(app.detailTagMarkup(taggedGroup,taggedGroup.variants[0]),/Spicy/);
+ assert.match(app.detailTagMarkup(taggedGroup,taggedGroup.variants[0]),/Bestseller/);
+ assert.doesNotMatch(app.detailTagMarkup(taggedGroup,taggedGroup.variants[1]),/Spicy|Bestseller|Chef/);
+ assert.doesNotMatch(app.menuTagMarkup(taggedGroup),/Fresh to the Menu|Spicy/);
+ app.currentLang='mr';assert.match(app.menuTagMarkup(taggedGroup,taggedGroup.variants[0]),/तिखट/);
  console.log('PASS: authenticated multilingual text editing, failed-save draft retention, grouped option sync without changing photos/prices, and new arrival labels');
 })().catch(e=>{console.error(e);process.exitCode=1;});
