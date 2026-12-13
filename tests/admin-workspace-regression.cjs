@@ -17,6 +17,14 @@ vm.runInNewContext(fs.readFileSync('assets/js/admin-workspace.js','utf8').replac
  const portionPatch=c.window.portionPatchForTest(portionEntry,{name:'Renamed option',price:'999','portion-price-0':'45','portion-price-1':'70'});
  assert.equal(portionPatch.price,45,'Menu price follows the default serving instead of a conflicting general price');
  await api.saveEntry(portionEntry,portionPatch);assert.equal(app.menuData[0].variants[0].price,45);assert.equal(app.menuData[1].price,45);assert.equal(app.menuData[1].portionOptions[1].price,70);
+ const tagged=api.entries(app).find(e=>e.index===0);
+ tagged.value.tags=['veg','sweet'];tagged.child.tags=['veg','sweet','khandeshi-special'];
+ const labelsPatch=c.window.portionPatchForTest(tagged,{name:tagged.value.name,'tag-sweet':false,'tag-spicy':true,'tag-new-arrival':true,'tag-bestseller':true});
+ await api.saveEntry(tagged,labelsPatch);
+ assert.deepEqual([...app.menuData[0].variants[0].tags].sort(),['bestseller','khandeshi-special','new-arrival','spicy','veg']);
+ assert.deepEqual([...app.menuData[1].tags].sort(),[...app.menuData[0].variants[0].tags].sort());
+ assert.equal(app.menuData[0].variants[1].tags,undefined,'Sibling labels remain independent');
+ assert.equal(app.menuData[0].tags,undefined,'Parent labels remain independent');
  assert.throws(()=>c.window.portionPatchForTest(portionEntry,{'portion-price-0':'-1'}),/valid serving/);
  unlocked=false;await assert.rejects(api.saveEntry(option,{name:'Locked',price:1}),/Unlock/);
  const room=api.roomPatch({id:'r',name:'Room',tariff:{single:{roomOnly:123}},guestRecords:['private'],token:'private'});assert.ok(!('guestRecords'in room));assert.ok(!('token'in room));assert.equal(room.tariff.single.roomOnly,123);

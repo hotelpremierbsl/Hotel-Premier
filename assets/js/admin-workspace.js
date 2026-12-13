@@ -3,6 +3,8 @@
  'use strict';
  const roomFields=['name','hindiName','marathiName','description','descriptionHi','descriptionMr','bedType','areaSqFt','maxExtraBeds','features','tariff'];
  const textFields=['name','description','hindiName','marathiName','descriptionHi','descriptionMr'];
+ const tagChoices=[['new-arrival','Fresh to the Menu'],['bestseller','Bestseller'],['chef-special','Chef’s Special'],['sweet','Sweet'],['spicy','Spicy'],['khandeshi-special','Khandeshi Special'],['jain-available','Jain Available']];
+ const entryTags=entry=>[...new Set([...(entry.child?.tags||[]),...(entry.value.tags||[])])];
  const state={query:'',category:'all',status:'all',selected:null,limit:35};
  const editedRooms=new Set();
  const menuDrafts=new Map(),roomDrafts=new Map();
@@ -12,8 +14,8 @@
   const patch={};for(const key of textFields)patch[key]=String(values[key]??'').trim();
   patch.price=values.price===undefined?(entry.value.price??null):values.price===''?null:Number(values.price);
   if(values.categoryId)patch.categoryId=values.categoryId;
-  const choices=['new-arrival','bestseller','chef-special','sweet'];
-  patch.tags=[...(entry.value.tags||entry.child?.tags||[]).filter(tag=>!choices.includes(tag)),...choices.filter(tag=>values['tag-'+tag])];
+  const choices=tagChoices.map(([tag])=>tag);
+  patch.tags=[...entryTags(entry).filter(tag=>!choices.includes(tag)),...choices.filter(tag=>values['tag-'+tag]===undefined?entryTags(entry).includes(tag):values['tag-'+tag])];
   if(entry.value.portionOptions?.length){
    patch.portionOptions=entry.value.portionOptions.map((option,i)=>{const name=String(values['portion-name-'+i]??option.name).trim(),value=values['portion-price-'+i],price=value===undefined?option.price:value===''?null:Number(value);if(!name||price!==null&&(!Number.isFinite(price)||price<0))throw Error('Enter a valid serving name and price.');return {...option,name,price};});
    patch.price=(patch.portionOptions.find(option=>option.isDefault)||patch.portionOptions[0]).price;
@@ -159,7 +161,9 @@
   for(const [key,label]of [['hindiName','Name · Hindi'],['descriptionHi','Description · Hindi'],['marathiName','Name · Marathi'],['descriptionMr','Description · Marathi']])field(translations,label,key,entry.value[key],key.startsWith('description')?'textarea':'text');form.append(translations);
   const visibility=field(form,'Guest visibility','visibility','','select');for(const [value,label]of [['visible','Visible'],['soldout','Sold out'],['hidden','Hidden']]){const o=node('option',label);o.value=value;visibility.append(o);}visibility.value=entry.unlisted||entry.value.hidden||entry.dish.notAvailable?'hidden':entry.value.isSoldOut||entry.dish.isSoldOut?'soldout':'visible';
   if(entry.unlisted)form.append(node('p','This source item is not listed in its parent options. Choose Visible and save to restore it.'));
-  const tagChoices=[['new-arrival','Fresh to the Menu'],['bestseller','Bestseller'],['chef-special','Chef special'],['sweet','Sweet']];const labels=node('fieldset',undefined,'workspace-labels');labels.append(node('legend','Menu labels'));for(const [tag,title]of tagChoices){const label=node('label',title),input=node('input');input.type='checkbox';input.name='tag-'+tag;input.checked=(entry.value.tags||entry.child?.tags||[]).includes(tag);label.prepend(input);labels.append(label);}form.append(labels);
+  const labels=node('fieldset',undefined,'workspace-labels');labels.append(node('legend','Menu labels'),node('p',entry.index!==null?'Choose labels for this option only.':'Choose labels for this item. Each option has its own labels.'));
+  const selectedTags=entryTags(entry);
+  for(const [tag,title]of tagChoices){const label=node('label',title),input=node('input');input.type='checkbox';input.name='tag-'+tag;input.checked=selectedTags.includes(tag);label.prepend(input);labels.append(label);}form.append(labels);
   const message=node('p','Save on this device, then Publish to update all guests.','workspace-save-status');message.setAttribute('role','status');
   const save=node('button','Save changes','btn-primary');save.type='submit';form.append(save,message);
   for(const input of form.elements)if(menuDrafts.get(entry.key)?.[input.name]!==undefined){if(input.type==='checkbox')input.checked=menuDrafts.get(entry.key)[input.name];else input.value=menuDrafts.get(entry.key)[input.name];}

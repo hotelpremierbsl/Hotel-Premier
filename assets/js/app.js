@@ -2244,8 +2244,10 @@ class HotelPremierApp {
         if (!this.favorites || !this.favorites.includes(item.id)) return false;
       }
 
+      const visibleVariants = (item.variants || []).filter(v=>!v.hidden);
+      const matchingTags = new Set([...this.dishTags(item), ...visibleVariants.flatMap(v=>this.dishTags(item,v))]);
       if (this.currentCategory === 'chef-specials') {
-        if (!item.tags || !item.tags.includes('chef-special')) return false;
+        if (!matchingTags.has('chef-special')) return false;
       } else if (this.currentCategory && this.currentCategory !== 'all') {
         if (item.categoryId !== this.currentCategory) return false;
       }
@@ -2254,10 +2256,9 @@ class HotelPremierApp {
         const isZomato = (item.tags && item.tags.includes('zomato-top')) || Boolean(item.zomatoRating);
         if (!isZomato) return false;
       }
-      if (this.currentFilter === 'chef-special' && (!item.tags || !item.tags.includes('chef-special'))) return false;
-      if (this.currentFilter === 'bestseller' && (!item.tags || !item.tags.includes('bestseller'))) return false;
-      if (this.currentFilter === 'khandeshi' && (!item.tags || !item.tags.includes('khandeshi-special'))) return false;
-      const visibleVariants = (item.variants || []).filter(v=>!v.hidden);
+      if (this.currentFilter === 'chef-special' && !matchingTags.has('chef-special')) return false;
+      if (this.currentFilter === 'bestseller' && !matchingTags.has('bestseller')) return false;
+      if (this.currentFilter === 'khandeshi' && !matchingTags.has('khandeshi-special')) return false;
       const visiblePrices=visibleVariants.length ? visibleVariants.map(v=>v.price) : [item.price];
       if (this.currentFilter === 'under-150' && !visiblePrices.some(price=>Number.isFinite(price) && price>=0 && price<=150)) return false;
 
@@ -2286,7 +2287,7 @@ class HotelPremierApp {
 
         const matchName = [item.name, item.hindiName, item.marathiName].some(matchString);
         const matchDesc = [item.description, item.descriptionHi, item.descriptionMr].some(d => typeof d === 'string' && (d.toLowerCase().includes(q) || (tokens.length > 1 && tokens.every(tok => d.toLowerCase().includes(tok)))));
-        const matchTag = item.tags && item.tags.some(t => typeof t === 'string' && (t.toLowerCase().includes(q) || matchString(t)));
+        const matchTag = [...matchingTags].some(t => typeof t === 'string' && (matchString(t) || matchString(this.dishTagLabel(t))));
         const matchVariant = visibleVariants.some(v =>
           matchString(v.name) ||
           matchString(v.hindiName) ||
@@ -2599,7 +2600,7 @@ class HotelPremierApp {
           <div class="dish-banner-top">
             <div class="dish-banner-header">
               <h4 class="dish-title">${dishTitleHtml}</h4>
-              ${this.newArrivalLabel(dish)?`<span class="menu-arrival-label">${this.newArrivalLabel(dish)}</span>`:''}
+              ${this.menuTagMarkup(dish)}
             </div>
             <div class="dish-banner-price-stack">
               <span class="dish-price" id="price-display-${dish.id}">${priceRangeText}</span>
@@ -2612,7 +2613,7 @@ class HotelPremierApp {
                 ${visibleVariants.map(v => {
                   const vIdx = dish.variants.indexOf(v);
                   const label = this.currentLang === 'hi' && v.hindiName ? v.hindiName : this.currentLang === 'mr' && v.marathiName ? v.marathiName : v.name;
-                  return `<button type="button" class="dish-card-chip" onclick="event.stopPropagation(); window.app.openDishDetail('${dish.id}', ${vIdx})" title="${v.name}"><span class="chip-name">${label}</span><span class="chip-price">${Number.isFinite(v.price) ? `₹${v.price}` : 'Price on request'}</span></button>`;
+                  return `<button type="button" class="dish-card-chip" onclick="event.stopPropagation(); window.app.openDishDetail('${dish.id}', ${vIdx})" title="${v.name}"><span class="chip-name">${label}${this.menuTagMarkup(dish,v)}</span><span class="chip-price">${Number.isFinite(v.price) ? `₹${v.price}` : 'Price on request'}</span></button>`;
                 }).join('')}
               </div>
             ` : ''}
@@ -2670,6 +2671,41 @@ class HotelPremierApp {
   }
 
   // Dish Details Modal
+  dishTags(dish, variant = null) {
+    if (!variant) return dish.tags || [];
+    const child = (this.menuData || []).find(item => item.groupedUnder === dish.id &&
+      (variant.id ? item.id === variant.id : item.name === variant.name));
+    return [...new Set([...(child?.tags || []), ...(variant.tags || [])])];
+  }
+
+  dishTagLabel(tag) {
+    const labels = {
+      'new-arrival': ['Fresh to the Menu', 'मेन्यू में नया', 'मेनूमध्ये नवीन'],
+      bestseller: ['Bestseller', 'सबसे लोकप्रिय', 'सर्वाधिक लोकप्रिय'],
+      'chef-special': ['Chef’s Special', 'शेफ की खास पसंद', 'शेफची खास निवड'],
+      sweet: ['Sweet', 'मीठा', 'गोड'],
+      spicy: ['Spicy', 'तीखा', 'तिखट'],
+      'khandeshi-special': ['Khandeshi Special', 'खानदेशी खास', 'खानदेशी खास'],
+      'jain-available': ['Jain Available', 'जैन उपलब्ध', 'जैन उपलब्ध']
+    };
+    return labels[tag]?.[this.currentLang === 'hi' ? 1 : this.currentLang === 'mr' ? 2 : 0] || '';
+  }
+
+  menuTagMarkup(dish, variant = null) {
+    const labels = this.dishTags(dish, variant).filter(tag => this.dishTagLabel(tag));
+    if (!labels.length) return '';
+    return `<span class="menu-item-labels">${labels.map(tag => `<span class="menu-item-tag ${tag === 'new-arrival' ? 'menu-arrival-label' : ''}">${this.dishTagLabel(tag)}</span>`).join('')}</span>`;
+  }
+
+  detailTagMarkup(dish, variant = null) {
+    const tags = new Set(this.dishTags(dish, variant));
+    const kinds = { 'new-arrival':'new-arrival', bestseller:'bestseller', 'chef-special':'chef', spicy:'spicy', 'khandeshi-special':'khandeshi', 'jain-available':'jain' };
+    const badges = Object.entries(kinds).map(([tag,kind]) => tags.has(tag) ?
+      `<span class="badge-tag ${kind}">${this.dishTagLabel(tag)}</span>` : '').join('');
+    const delivery = tags.has('online-exclusive') || dish.tags?.includes('online-exclusive');
+    return badges + (delivery ? '<span class="badge-tag delivery-exclusive">Online Exclusive</span>' : '');
+  }
+
   getDishPortions(dish,variant=null) {
     const child=variant&&(this.menuData||[]).find(item=>item.groupedUnder===dish.id&&(variant.id?item.id===variant.id:item.name===variant.name));
     return (variant?.portionOptions||child?.portionOptions||(!variant?dish.portionOptions:null)||[]).filter(p=>p&&typeof p.name==='string'&&(p.price===null||Number.isFinite(p.price)&&p.price>=0));
@@ -2683,8 +2719,7 @@ class HotelPremierApp {
   renderDishPortions(dish,variant=null) {
     const body=document.getElementById('dish-detail-body');if(!body?.querySelectorAll||!document.createElement)return;
     body.querySelectorAll('.dish-portions,.detail-sweet-note,.badge-tag.sweet').forEach(node=>node.remove());
-    const child=variant&&(this.menuData||[]).find(item=>item.groupedUnder===dish.id&&(variant.id?item.id===variant.id:item.name===variant.name));
-    const tags=new Set([...(variant?child?.tags||[]:dish.tags||[]),...(variant?.tags||[])]);
+    const tags=new Set(this.dishTags(dish,variant));
     if(tags.has('sweet')){const badge=document.createElement('span');badge.className='badge-tag sweet detail-sweet-note';badge.textContent=this.t('badgeSweet');body.querySelector('.modal-dish-title')?.after(badge);}
     const options=this.getDishPortions(dish,variant);if(!options.length)return;
     this.detailPortionSelections ||= new Map();const key=dish.id+'::'+(variant?.id||variant?.name||''),selected=Math.min(this.detailPortionSelections.get(key)??Math.max(0,options.findIndex(p=>p.isDefault)),options.length-1);
@@ -2784,30 +2819,7 @@ class HotelPremierApp {
     }
 
     // Badges on modal photo per user request
-    const modalBadges = [];
-    const arrivalLabel=this.newArrivalLabel(dish,activeVariant);
-    modalBadges.push(`<span class="badge-tag new-arrival" id="detail-new-arrival" ${arrivalLabel?'':'hidden'}>${arrivalLabel}</span>`);
-    if (dish.tags) {
-      if (dish.tags.includes('bestseller')) {
-        modalBadges.push(`<span class="badge-tag bestseller">${this.t('badgeBestseller')}</span>`);
-      }
-      if (dish.tags.includes('khandeshi-special')) {
-        modalBadges.push(`<span class="badge-tag khandeshi">${this.t('badgeKhandeshi')}</span>`);
-      }
-      if (dish.tags.includes('chef-special') && !dish.tags.includes('bestseller')) {
-        modalBadges.push(`<span class="badge-tag chef">${this.t('badgeChefSpecial')}</span>`);
-      }
-      if (dish.tags.includes('sweet')) {
-        modalBadges.push(`<span class="badge-tag sweet">${this.t('badgeSweet')}</span>`);
-      }
-      if (dish.tags.includes('spicy')) {
-        modalBadges.push(`<span class="badge-tag spicy">${this.t('badgeSpicy')}</span>`);
-      }
-      if (dish.tags.includes('online-exclusive')) {
-        modalBadges.push(`<span class="badge-tag delivery-exclusive hp-inline-2dba2d4bad11">🛵 Online Exclusive</span>`);
-      }
-    }
-    const modalBadgesHtml = modalBadges.join('');
+    const modalBadgesHtml = `<span class="detail-option-tags">${this.detailTagMarkup(dish,activeVariant)}</span>`;
 
     let detailMediaHtml = '';
     if (window.AssetPipeline && typeof window.AssetPipeline.renderDetailMedia === 'function') {
@@ -2840,6 +2852,7 @@ class HotelPremierApp {
             <div class="no-photo-sub hp-inline-8b511f076fb1">PRIDE PURE VEG AC RESTAURANT</div>
           </div>
           <div class="dish-veg-symbol" title="100% Pure Vegetarian"><div class="dish-veg-dot"></div></div>
+          <div class="dish-badges">${modalBadgesHtml}</div>
         </div>
       `;
     }
@@ -2992,9 +3005,9 @@ class HotelPremierApp {
     const descHi = decodeURIComponent(btn.getAttribute('data-variant-desc-hi') || '');
     const descMr = decodeURIComponent(btn.getAttribute('data-variant-desc-mr') || '');
     const dishObj = this.menuData ? this.menuData.find(d => d.id === dishId) : null;
-    const arrivalBadge=document.getElementById('detail-new-arrival');
-    if(arrivalBadge&&dishObj){const label=this.newArrivalLabel(dishObj,dishObj.variants?.find(v=>v.name===varName));arrivalBadge.textContent=label;arrivalBadge.hidden=!label;}
     this.currentDetailVariantIndex = dishObj?.variants?.findIndex(v => v.name === varName) ?? -1;
+    const tagHost = document.querySelector('.detail-option-tags');
+    if (tagHost && dishObj) tagHost.innerHTML = this.detailTagMarkup(dishObj,dishObj.variants?.[this.currentDetailVariantIndex]);
     if (dishObj) this.syncDishDelivery(dishObj, dishObj.variants?.[this.currentDetailVariantIndex]);
     this.syncDetailFavorite();
 
