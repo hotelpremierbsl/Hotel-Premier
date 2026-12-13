@@ -110,3 +110,13 @@ body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:
 #room-concierge-content h3 { margin-top:0; font-family:var(--font-royal); }
 #room-concierge-content li { margin:10px 0; line-height:1.5; }
 #room-concierge-content .guest-network-actions { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.settings-website-credit {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #b9a88b);
+  color: var(--text, inherit);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.settings-website-credit summary { cursor: pointer; padding: 4px 0; }
+.settings-website-credit p { margin: 6px 0 0; font-size: inherit; }
