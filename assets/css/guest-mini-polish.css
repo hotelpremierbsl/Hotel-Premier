@@ -119,19 +119,24 @@ body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:
   line-height: 1.5;
 }
 .settings-website-credit summary { cursor: pointer; padding: 4px 0; }
-.settings-website-credit p { margin: 6px 0 0; font-size: inherit; }
 .settings-developer-whatsapp {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-top: 5px;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.settings-developer-whatsapp svg {
+  box-sizing: content-box;
+  flex: none;
+  padding: 6px;
   border-radius: 50%;
   background: #146b43;
   color: #fff;
-  text-decoration: none;
 }
+.settings-developer-whatsapp:hover span { text-decoration: underline; }
 .settings-developer-whatsapp:focus-visible { outline: 2px solid var(--accent, #b58a42); outline-offset: 3px; }
 .menu-item-labels {
   display: flex;
