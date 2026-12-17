@@ -71,6 +71,9 @@ class HotelPremierApp {
     };
     this.currentAttractionFilter = 'all';
 
+    // A suspended mobile database must not leave the guest page inert.
+    // Bound only initial guest reads. Staff sessions and writes always wait.
+    if (!/staff|admin/i.test(window.location.href)) this.guestReadDeadline = Date.now() + 1500;
     this.ready=this.init();
   }
 
@@ -90,7 +93,8 @@ class HotelPremierApp {
     try { this.renderLocationQR(); } catch (e) { console.warn('[Init] renderLocationQR:', e); }
     try { this.renderLocalAttractions(); } catch (e) { console.warn('[Init] renderLocalAttractions:', e); }
     try { await this.initHeroCarousel(); } catch (e) { console.warn('[Init] initHeroCarousel:', e); }
-    try { await this.renderRoomCarousels(); } catch (e) { console.warn('[Init] renderRoomCarousels:', e); }
+    // The public runtime replaces the room cards and hydrates their galleries after init.
+    try { if (!window.HotelPublicContent?.afterStartup) await this.renderRoomCarousels(); } catch (e) { console.warn('[Init] renderRoomCarousels:', e); }
     try { this.renderBulkDealsSection(); } catch (e) { console.warn('[Init] renderBulkDealsSection:', e); }
     try { this.calculateBulkQuote(); } catch (e) { console.warn('[Init] calculateBulkQuote:', e); }
     try { this.renderRestaurantEventPackages(); } catch (e) { console.warn('[Init] renderRestaurantEventPackages:', e); }
@@ -1001,7 +1005,7 @@ class HotelPremierApp {
 
     // 1. Fetch from Unified Safe Storage Manager (IndexedDB + LocalStorage)
     if (window.HOTEL_STORAGE) {
-      overridesMap = await window.HOTEL_STORAGE.getAllDishOverrides();
+      overridesMap = await this.startupRead(window.HOTEL_STORAGE.getAllDishOverrides(), {});
     } else {
       try {
         const savedOverrides = localStorage.getItem(this.storageKeyOverrides);
@@ -1170,7 +1174,7 @@ class HotelPremierApp {
       : [];
 
     if (window.HOTEL_STORAGE) {
-      const stored = await window.HOTEL_STORAGE.getSectionSlides('restaurant_hero', null);
+      const stored = await this.startupRead(window.HOTEL_STORAGE.getSectionSlides('restaurant_hero', null), null);
       if (stored && Array.isArray(stored) && stored.length > 0 && !stored[0].image.includes('unsplash')) {
         this.heroSlides = stored;
       } else {
@@ -1418,18 +1422,29 @@ class HotelPremierApp {
   }
 
   // ==================== HOTEL ROOMS MULTI-PHOTO CAROUSELS ====================
+  async startupRead(task, fallback) {
+    if (!this.guestReadDeadline) return task;
+    let timer;
+    try {
+      return await Promise.race([task, new Promise(resolve => {
+        timer = setTimeout(() => resolve(fallback), Math.max(0, this.guestReadDeadline - Date.now()));
+      })]);
+    } catch (_) { return fallback; }
+    finally { clearTimeout(timer); }
+  }
+
   async renderRoomCarousels() {
     window.HotelAdminWorkspace?.applyRooms();
     const rooms = (window.HOTEL_PREMIER_HOTEL_DATA && window.HOTEL_PREMIER_HOTEL_DATA.roomCategories)
       ? window.HOTEL_PREMIER_HOTEL_DATA.roomCategories
       : [];
 
-    for (const room of rooms) {
+    await Promise.all(rooms.map(async room => {
       const defaultImgs = (room.images && room.images.length > 0) ? room.images : [room.image];
       let images = defaultImgs;
 
       if (window.HOTEL_STORAGE) {
-        images = await window.HOTEL_STORAGE.getRoomGallery(room.id, defaultImgs);
+        images = await this.startupRead(window.HOTEL_STORAGE.getRoomGallery(room.id, defaultImgs), defaultImgs);
       }
       this.roomGalleries[room.id] = images;
 
@@ -1465,7 +1480,7 @@ class HotelPremierApp {
       }
 
       this.updateRoomSlidePosition(room.id);
-    }
+    }));
     window.HotelAdminWorkspace?.syncRoomViews();
   }
 
@@ -5435,6 +5450,7 @@ async function initializeHotelPremierApp() {
     if (!window.app) window.app = new HotelPremierApp();
     await window.app.ready;
     await window.HotelPublicContent?.afterStartup?.();
+    delete window.app.guestReadDeadline;
     document.documentElement.setAttribute('data-app-state','ready');
     if(window.HotelStartup)window.HotelStartup.complete();
     else if(startup)startup.remove();
