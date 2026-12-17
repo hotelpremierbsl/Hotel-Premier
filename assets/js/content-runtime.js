@@ -23,7 +23,31 @@ async function refresh(){if(!w.app)return;globals(data);await w.app.loadMenuData
 async function snapshot(){if(!data)await w.HotelContentReady;const docs=clone(data);w.HotelAdminWorkspace?.applyRooms?.();if(w.app){docs.menu.categories=[...w.app.categories.map((r,i)=>normalized(r,i)),...data.menu.categories.filter(r=>!active(r)&&!w.app.categories.some(c=>c.id===r.id))];docs.menu.subcategories=clone(w.HOTEL_PREMIER_SUB_CATEGORIES||{});docs.menu.items=[...w.app.menuData.map((r,i)=>normalized(r,i)),...data.menu.items.filter(r=>!active(r)&&!w.app.menuData.some(c=>c.id===r.id))];}for(const room of w.HOTEL_PREMIER_HOTEL_DATA?.roomCategories||[]){const i=docs.rooms.items.findIndex(r=>r.id===room.id),gallery=await w.HOTEL_STORAGE.getRoomGallery(room.id,room.images||[]),row=normalized({...room,images:gallery},i<0?docs.rooms.items.length:i);if(i<0)docs.rooms.items.push(row);else docs.rooms.items[i]=row;}const editorial=w.HotelContentStudio?.snapshot?.();if(editorial&&(Object.keys(editorial.text||{}).length||(editorial.cards||[]).length))docs.settings.editorial=editorial;schema.validateSet(docs);return docs;}
 async function setData(next){schema.validateSet(next);data=clone(next);await refresh();}
 w.HotelPublicContent={get data(){return data;},setData,refresh,syncLanguage,syncTariffs,afterStartup:async()=>{syncHotel();syncRooms();syncGallery();syncOffers();syncExtras();syncTariffs();await w.app?.renderRoomCarousels?.();},snapshot,normalized,active,sorted,words};
-w.HotelContentReady=Promise.all(files.map(async name=>[name,await read(name)])).then(entries=>{data=schema.validateSet(Object.fromEntries(entries));globals(data);document.documentElement?.setAttribute?.('data-content-state','ready');return data;}).catch(error=>{console.error('[content] Public content could not be loaded.');throw error;});
+// On a guest reload the HTML already identifies the public release. Read only
+// its matching, preinstalled snapshot. Never reuse a previous release's menu.
+async function startupContent() {
+  const version = '__BUILD_VERSION__';
+  const reload = w.performance?.getEntriesByType?.('navigation')?.[0]?.type === 'reload';
+  if (reload && w.caches?.match && !version.startsWith('__') &&
+      !/staff|admin/i.test(location.href)) {
+    let timer;
+    try {
+      const snapshot = async () => {
+        const url = new URL('assets/public-content-fallback.json', location.href);
+        const hit = await w.caches.match(url.href, {cacheName:'premier-shell-' + version});
+        if (hit) return schema.validateSet(await hit.json());
+      };
+      const cached = await Promise.race([snapshot(), new Promise(resolve => {
+        timer = setTimeout(resolve, 350);
+      })]);
+      if (cached) return cached;
+    } catch (_) { /* Storage may be blocked or incomplete. */ }
+    finally { clearTimeout(timer); }
+  }
+  const entries = await Promise.all(files.map(async name=>[name,await read(name)]));
+  return schema.validateSet(Object.fromEntries(entries));
+}
+w.HotelContentReady=startupContent().then(docs=>{data=docs;globals(data);document.documentElement?.setAttribute?.('data-content-state','ready');return data;}).catch(error=>{console.error('[content] Public content could not be loaded.');throw error;});
 document.addEventListener('DOMContentLoaded',()=>{if(w.MutationObserver)new MutationObserver(syncTheme).observe(document.body,{attributes:true,attributeFilter:['class']});});
 document.addEventListener('DOMContentLoaded',()=>w.HotelContentReady.then(()=>{syncHotel();syncRooms();syncOffers();syncGallery();}).catch(()=>{}));
 })(window);
