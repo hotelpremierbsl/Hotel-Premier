@@ -168,5 +168,42 @@ body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:
   text-wrap:balance;
 }
 .jain-request svg {flex:none}
-.theme-dark .jain-request.jain-request {color:#9de5bc}
+body.theme-dark .jain-request {
+  color:#f9dfa8;
+  font-weight:600;
+  line-height:1.55;
+}
+body.theme-dark .jain-request svg {color:#85d9aa}
+body.theme-dark .dining-hero-header .jain-request {
+  margin-block:.85rem .5rem;
+  gap:.4rem;
+}
+body.theme-dark .dining-hero-header .jain-request::before,
+body.theme-dark .dining-hero-header .jain-request::after {
+  content:"";
+  width:clamp(0px,calc((100% - 18rem) / 2),3rem);
+  height:1px;
+  background:linear-gradient(90deg,transparent,#cba768);
+}
+body.theme-dark .dining-hero-header .jain-request::after {transform:scaleX(-1)}
+.dish-kitchen-notes {display:contents}
+body.theme-dark .dish-kitchen-notes {display:block}
+body.theme-dark #dish-detail-modal .modal-dish-veg-guarantee:has(+ .jain-request) {
+  margin-bottom:0;
+  border-radius:10px 10px 0 0;
+  border-bottom:0;
+}
+body.theme-dark .modal-dish-veg-guarantee + .jain-request {
+  margin:0;
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  padding:.65rem 1rem;
+  gap:1rem;
+  background:linear-gradient(110deg,#283342,#1b2736);
+  border:1px solid var(--border);
+  border-top-color:#48505a;
+  border-radius:0 0 10px 10px;
+  text-wrap:pretty;
+}
 .modal-dish-veg-guarantee + .jain-request {text-align:start;justify-content:flex-start}
