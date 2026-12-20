@@ -2943,14 +2943,16 @@ class HotelPremierApp {
         <p class="modal-dish-desc">${initialDesc || 'Prepared fresh with finest ingredients and authentic culinary care.'}</p>
         <p class="photo-reference-note">Images are for reference. Actual presentation may vary.</p>
 
-        <div class="modal-dish-veg-guarantee">
-          <span class="veg-guarantee-icon" aria-hidden="true">🌱</span>
-          <div>
-            <strong class="veg-guarantee-title">100% Pure Veg Kitchen Guarantee</strong>
-            <p class="veg-guarantee-note">Please tell our team about any food allergies or dietary requirements.</p>
+        <div class="dish-kitchen-notes">
+          <div class="modal-dish-veg-guarantee">
+            <span class="veg-guarantee-icon" aria-hidden="true">🌱</span>
+            <div>
+              <strong class="veg-guarantee-title">100% Pure Veg Kitchen Guarantee</strong>
+              <p class="veg-guarantee-note">Please tell our team about any food allergies or dietary requirements.</p>
+            </div>
           </div>
+          ${this.offersJainPreparation(dish) ? `<p class="jain-request"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17C1 7 12 6 21 2c0 10-2 20-13 17Z" fill="currentColor"/><path d="M3 22Q8 14 17 9" stroke="#eed297" stroke-width="2" stroke-linecap="round"/></svg><span>${this.t("jainDish", "For Jain preparation, please let us know when ordering.")}</span></p>` : ""}
         </div>
-        ${this.offersJainPreparation(dish) ? `<p class="jain-request"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17C1 7 12 6 21 2c0 10-2 20-13 17Z" fill="currentColor"/><path d="M3 22Q8 14 17 9" stroke="#eed297" stroke-width="2" stroke-linecap="round"/></svg><span>${this.t("jainDish", "For Jain preparation, please let us know when ordering.")}</span></p>` : ""}
 
       </div>
     `;
