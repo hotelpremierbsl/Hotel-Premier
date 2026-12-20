@@ -152,3 +152,21 @@ body:is(.theme-light,.theme-dark) .footer-brand-birds { grid-column:2; grid-row:
 .menu-item-tag.menu-arrival-label { margin: 0; }
 .detail-option-tags { display: contents; }
 .workspace-labels p { margin: 0 0 8px; font-size: .8rem; }
+
+.dining-hero-header .jain-request,
+.modal-dish-veg-guarantee + .jain-request {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  margin:.65rem auto 0;
+  max-width:42rem;
+  color:#185539;
+  font-size:.86rem;
+  line-height:1.5;
+  font-weight:650;
+  text-wrap:balance;
+}
+.jain-request svg {flex:none}
+.theme-dark .jain-request.jain-request {color:#9de5bc}
+.modal-dish-veg-guarantee + .jain-request {text-align:start;justify-content:flex-start}
