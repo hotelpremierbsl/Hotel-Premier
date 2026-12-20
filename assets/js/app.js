@@ -2712,9 +2712,16 @@ class HotelPremierApp {
     return `<span class="menu-item-labels">${labels.map(tag => `<span class="menu-item-tag ${tag === 'new-arrival' ? 'menu-arrival-label' : ''}">${this.dishTagLabel(tag)}</span>`).join('')}</span>`;
   }
 
+  offersJainPreparation(dish) {
+    // Soup is food. All beverage options inherit their parent drink category.
+    return Boolean(dish.categoryId) && ![
+      'hot-hearty', 'chilled-beverages', 'milkshake-mastani', 'mocktails', 'legacy-review'
+    ].includes(dish.categoryId);
+  }
+
   detailTagMarkup(dish, variant = null) {
     const tags = new Set(this.dishTags(dish, variant));
-    const kinds = { 'new-arrival':'new-arrival', bestseller:'bestseller', 'chef-special':'chef', spicy:'spicy', 'khandeshi-special':'khandeshi', 'jain-available':'jain' };
+    const kinds = { 'new-arrival':'new-arrival', bestseller:'bestseller', 'chef-special':'chef', spicy:'spicy', 'khandeshi-special':'khandeshi' };
     const badges = Object.entries(kinds).map(([tag,kind]) => tags.has(tag) ?
       `<span class="badge-tag ${kind}">${this.dishTagLabel(tag)}</span>` : '').join('');
     const delivery = tags.has('online-exclusive') || dish.tags?.includes('online-exclusive');
@@ -2943,6 +2950,7 @@ class HotelPremierApp {
             <p class="veg-guarantee-note">Please tell our team about any food allergies or dietary requirements.</p>
           </div>
         </div>
+        ${this.offersJainPreparation(dish) ? `<p class="jain-request"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17C1 7 12 6 21 2c0 10-2 20-13 17Z" fill="currentColor"/><path d="M3 22Q8 14 17 9" stroke="#eed297" stroke-width="2" stroke-linecap="round"/></svg><span>${this.t("jainDish", "For Jain preparation, please let us know when ordering.")}</span></p>` : ""}
 
       </div>
     `;

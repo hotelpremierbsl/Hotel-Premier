@@ -42,6 +42,8 @@ window.HOTEL_PREMIER_I18N = {
       quickDirectionsSub: 'Google Maps GPS',
 
       // Dine Header
+      jainMenu: 'Jain preparation available on request.',
+      jainDish: 'For Jain preparation, please let us know when ordering.',
       dineHeroSubtitle: 'North Indian & Khandeshi favourites, clay oven tandoor, dum biryani, Indo-Chinese and Pastas—served with refreshing beverages.',
       signatureCreationsTitle: "Chef's Signature Creations",
       signatureCreationsSub: 'Prepared fresh to order in standard refined oil',
@@ -266,6 +268,8 @@ window.HOTEL_PREMIER_I18N = {
       quickDirectionsSub: 'गूगल मैप्स जीपीएस',
 
       // Dine Header Content
+      jainMenu: 'अनुरोध पर जैन भोजन उपलब्ध है।',
+      jainDish: 'जैन विधि से बनवाने के लिए कृपया ऑर्डर देते समय हमें बताएं।',
       dineHeroSubtitle: 'उत्तर भारतीय और खान्देशी व्यंजन, तंदूर, दम बिरयानी, इंडो-चाइनीज़, पास्ता और ताज़गी भरे पेय।',
       signatureCreationsTitle: "शेफ के खास व्यंजन",
       signatureCreationsSub: 'ताजा और शुद्ध रिफाइंड तेल में निर्मित',
@@ -489,6 +493,8 @@ window.HOTEL_PREMIER_I18N = {
       quickDirectionsSub: 'गुगल मॅप्स जीपीएस',
 
       // Dine Header Content
+      jainMenu: 'विनंतीनुसार जैन भोजन उपलब्ध आहे.',
+      jainDish: 'जैन पद्धतीने पदार्थ हवा असल्यास कृपया ऑर्डर देताना आम्हाला सांगा.',
       dineHeroSubtitle: 'उत्तर भारतीय आणि खान्देशी चवी, तंदूर, दम बिर्याणी, इंडो-चायनीज, पास्ता आणि ताजेतवाने पेय.',
       signatureCreationsTitle: "शेफचे खास पदार्थ",
       signatureCreationsSub: 'ताजे आणि दर्जेदार रिफाईंड तेलात बनवलेले',
