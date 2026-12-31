@@ -363,7 +363,7 @@
   ],
   "socialLinks": {
     "facebook": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/hotel.premier.bhusawal/",
     "youtube": ""
   },
   "qrRooms": [
@@ -464,16 +464,16 @@
       "active": true
     },
     {
-      "id": "302",
-      "label": "Room 302",
+      "id": "301",
+      "label": "Room 301",
       "categoryId": "ac-super-deluxe",
       "category": "Premier Royale King",
       "verified": true,
       "active": true
     },
     {
-      "id": "310",
-      "label": "Room 310",
+      "id": "302",
+      "label": "Room 302",
       "categoryId": "ac-super-deluxe",
       "category": "Premier Royale King",
       "verified": true,

@@ -39,7 +39,8 @@
       const section = sectionMap[(url.searchParams.get(key) || '').toLowerCase()];
       if (section) return section;
     }
-    return 'section-home';
+    // Explicit QR parameters and legacy deep links always win.
+    return sectionMap[document.documentElement?.dataset?.entry] || 'section-home';
   }
   function destination(base, type, room, rooms = state.rooms) {
     const url = new URL(base);

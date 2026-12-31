@@ -6,7 +6,7 @@ COPY package.json release.config.json index.html admin.html offline.html 404.htm
 COPY content/ ./content/
 COPY assets/ ./assets/
 COPY scripts/build.cjs scripts/build-portable.cjs ./scripts/
-COPY scripts/lib/project.cjs scripts/lib/release-target.cjs scripts/lib/portable-target.cjs ./scripts/lib/
+COPY scripts/lib/search-pages.cjs scripts/lib/project.cjs scripts/lib/release-target.cjs scripts/lib/portable-target.cjs ./scripts/lib/
 RUN node scripts/build-portable.cjs
 
 FROM node:24-alpine AS runtime

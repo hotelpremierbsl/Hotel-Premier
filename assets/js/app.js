@@ -801,7 +801,15 @@ class HotelPremierApp {
       const hashName = hashMap[sectionId] || 'home';
       try {
         if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', '#' + hashName);
+          const link = activeTabId && document.getElementById(activeTabId);
+          if (link?.dataset?.searchTitle && !window.location.search && !window.location.hash) {
+            window.history.replaceState(null, '', link.pathname);
+            document.title = link.dataset.searchTitle;
+            const canonical = document.querySelector('link[rel="canonical"]');
+            if (canonical) canonical.href = new URL(link.pathname, canonical.href).href;
+          } else {
+            window.history.replaceState(null, '', '#' + hashName);
+          }
         } else {
           window.location.hash = hashName;
         }
@@ -2600,7 +2608,7 @@ class HotelPremierApp {
         <div class="dish-banner-media ${hasPhoto ? '' : 'no-photo'}">
           <div class="hp-dish-pedestal-backdrop" aria-hidden="true"></div>
           ${hasPhoto ? `
-            <img height="900" width="1200" src="${window.AssetPipeline?.versionedPhotoSource(displayImage) || displayImage}" ${window.AssetPipeline?.responsivePhotoAttributes(displayImage, false, true) || ''} alt="${dish.name}" class="dish-img" id="dish-img-el-${dish.id}" loading="lazy" decoding="async" onerror="this.onerror=null; this.hidden=true; this.parentElement.classList.add('no-photo')">
+            <img height="900" width="1200" src="${window.AssetPipeline?.cardPhoto?.(displayImage) || window.AssetPipeline?.versionedPhotoSource(displayImage) || displayImage}" ${window.AssetPipeline?.responsivePhotoAttributes(displayImage, false, true) || ''} alt="${dish.name}" class="dish-img" id="dish-img-el-${dish.id}" loading="lazy" decoding="async" onerror="this.onerror=null; this.hidden=true; this.parentElement.classList.add('no-photo')">
             <div class="hp-glass-vignette" aria-hidden="true"></div>
           ` : `
             <div class="dish-no-photo-placeholder" id="dish-img-el-${dish.id}">
@@ -2673,7 +2681,8 @@ class HotelPremierApp {
           if (cardImg && cardImg.tagName === 'IMG') {
             cardImg.classList.add('dish-img-swapping');
             setTimeout(() => {
-              cardImg.src = newImg;
+              cardImg.removeAttribute('srcset');
+              cardImg.src = window.AssetPipeline?.cardPhoto?.(newImg) || newImg;
               cardImg.classList.remove('dish-img-swapping');
             }, 120);
           }
@@ -3108,7 +3117,7 @@ class HotelPremierApp {
 
     const cardImg = document.getElementById(`dish-img-el-${dishId}`);
     if (cardImg && cardImg.tagName === 'IMG') {
-      const versionedCardSrc = targetImg ? (window.AssetPipeline?.versionedPhotoSource(targetImg) || targetImg) : 'assets/img/brand-placeholder.svg';
+      const versionedCardSrc = targetImg ? (window.AssetPipeline?.cardPhoto?.(targetImg) || window.AssetPipeline?.versionedPhotoSource(targetImg) || targetImg) : 'assets/img/brand-placeholder.svg';
       cardImg.removeAttribute('srcset');
       cardImg.removeAttribute('sizes');
       cardImg.src = versionedCardSrc;
@@ -5464,6 +5473,16 @@ async function initializeHotelPremierApp() {
     document.documentElement.setAttribute('data-app-state','ready');
     if(window.HotelStartup)window.HotelStartup.complete();
     else if(startup)startup.remove();
+    // Only direct search entries start at a subsection. Existing QR and hash links win.
+    const landing = document.documentElement.dataset?.page;
+    if ((landing === 'group-stays' || landing === 'menu') && !location.hash &&
+        !/[?&](entry|room|table|dish|category|cat|section|page|tab|staff)=/.test(location.search)) {
+      const anchor=document.getElementById(landing==='menu'?'menu-container':'group-stay-enquiry');
+      if (anchor?.offsetHeight) {
+        const header=document.querySelector('.app-header')?.offsetHeight||0;
+        window.scrollTo({top:window.scrollY+anchor.getBoundingClientRect().top-header-12,behavior:'instant'});
+      }
+    }
   } catch (_) {
     if(window.HotelStartup)window.HotelStartup.fail();
     else if(startup)startup.textContent='Content could not load. Please reconnect and refresh.';

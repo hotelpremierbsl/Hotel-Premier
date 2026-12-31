@@ -45,6 +45,14 @@ constructor(){this.processedCache=new Map();}
       }
     }
 
+    cardPhoto(source) {
+      const prefix='assets/img/menu-uploads/';
+      if (source?.startsWith(prefix) && window.HP_MENU_THUMBS?.has(source.slice(prefix.length))) {
+        return 'assets/img/menu-small/'+source.slice(prefix.length);
+      }
+      return this.versionedPhotoSource(source);
+    }
+
     versionedPhotoSource(source) {
       if (typeof source !== 'string' || !source.startsWith('assets/')) return source || '';
       const clean = source.split('?')[0];

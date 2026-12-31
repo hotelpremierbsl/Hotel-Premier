@@ -20,6 +20,7 @@
 !scripts/build-portable.cjs
 !scripts/container-server.cjs
 !scripts/lib/
+!scripts/lib/search-pages.cjs
 !scripts/lib/project.cjs
 !scripts/lib/release-target.cjs
 !scripts/lib/portable-target.cjs
