@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="google-site-verification" content="v36oEgGkG_ChpYIDKnPTtnVtZGpFI1f8WHvHtTIUWCQ" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#131C26">
   <script>
@@ -103,6 +104,10 @@
   <script src="assets/js/public-reviews.js?v=22.119" defer></script>
 </head>
 <body>
+  <script>
+    // Use the resolved palette on the very first layout, before app hydration.
+    document.body.classList.add(document.documentElement.dataset.theme === 'dark' ? 'theme-dark' : 'theme-light');
+  </script>
 <div id="content-startup-status" aria-label="Hotel Premier welcome" aria-busy="true" data-state="loading">
   <div class="startup-center">
     <span class="startup-eyebrow" data-startup-welcome>WELCOME TO</span>
@@ -229,6 +234,11 @@
     </nav>
 
   </header>
+  <script>
+    if (window.matchMedia && window.matchMedia('(max-width:899px)').matches) {
+      document.querySelector('.hotel-nav-editorial').classList.add('is-compact');
+    }
+  </script>
 
   <!-- ================================================================ -->
   <!-- 0. SANCTUARY HOME & VISUAL HOTEL STORY                            -->
