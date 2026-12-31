@@ -11,6 +11,7 @@ function createServer(directory=path.join(__dirname,'public')){
   if(pathname==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain'}).end(req.method==='HEAD'?undefined:'ok');return;}
   if(pathname.includes('\0')||pathname.includes('\\')||pathname.split('/').some(s=>s.startsWith('.'))){res.writeHead(404).end();return;}
   let file=path.resolve(root,'.'+pathname);if(file===root)file=path.join(root,'index.html');
+  if(/^\/[a-z-]+$/.test(pathname)&&!['/admin','/offline','/index'].includes(pathname)&&fs.existsSync(file+'.html'))file+='.html';
   if(!file.startsWith(root+path.sep)){res.writeHead(404).end();return;}
   let stat;try{stat=fs.statSync(file);if(!stat.isFile()||!fs.realpathSync(file).startsWith(root+path.sep))throw Error();}catch{res.writeHead(404,{'Content-Type':'text/plain'}).end(req.method==='HEAD'?undefined:'Not found');return;}
   res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.setHeader('Accept-Ranges','bytes');
