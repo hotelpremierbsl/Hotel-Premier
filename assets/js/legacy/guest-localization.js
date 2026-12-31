@@ -237,11 +237,14 @@
   if((match=key.match(/^🎁 Flat ₹200 Direct Guest Discount Applied \(You Save ₹([\d,]+)\)$/)))return hi?`🎁 सीधे संपर्क की ₹200 छूट लागू (आपकी बचत ₹${match[1]})`:`🎁 थेट संपर्काची ₹200 सूट लागू (तुमची बचत ₹${match[1]})`;
   return value;
  }
- const originals=new WeakMap(),attributeOriginals=new WeakMap();let observer=null,scheduled=false;
+ const originals=new WeakMap(),attributeOriginals=new WeakMap();let observer=null,scheduled=false,appliedLanguage='en';
  const excluded='script,style,textarea,input,[contenteditable],#admin-modal-backdrop,#new-dish-modal,#add-dish-modal,#image-replace-modal,#public-review-grid,.guest-network-ssid,.guest-network-secret';
  function sync(root=document.body){
   if(!root||!document.createTreeWalker)return;
   const lang=i18n?.currentLang||'en';document.documentElement.lang=lang;
+  // The source markup is English. Only walk it in English to restore a translation.
+  if(root===document.body&&lang==='en'&&appliedLanguage==='en')return;
+  if(root===document.body||lang!=='en')appliedLanguage=lang;
   const walker=document.createTreeWalker(root,4);let node;
   while((node=walker.nextNode())){
    if(node.parentElement?.closest(excluded))continue;
@@ -276,7 +279,7 @@
    for(const values of [row,name])if(values.every(v=>typeof v==='string'&&v.trim())&&!table.has(normalize(values[0]))){table.set(normalize(values[0]),values);for(const value of values)reverse.set(normalize(value),values[0]);}
   }
   sync();if(!window.MutationObserver)return;
-  observer=new MutationObserver(records=>{if(scheduled||!records.some(record=>!(record.target.nodeType===1?record.target:record.target.parentElement)?.closest(excluded)))return;scheduled=true;queueMicrotask(()=>{scheduled=false;observer.disconnect();try{sync();}finally{observer.observe(document.body,{childList:true,subtree:true,characterData:true});}});});
+  observer=new MutationObserver(records=>{if(appliedLanguage==='en'&&i18n?.currentLang==='en')return;if(scheduled||!records.some(record=>!(record.target.nodeType===1?record.target:record.target.parentElement)?.closest(excluded)))return;scheduled=true;queueMicrotask(()=>{scheduled=false;observer.disconnect();try{sync();}finally{observer.observe(document.body,{childList:true,subtree:true,characterData:true});}});});
   observer.observe(document.body,{childList:true,subtree:true,characterData:true});
  }
  window.HotelGuestLanguage=Object.freeze({sync,text,menuDescription(dish,lang){return descriptions[dish.id]?.[lang==='hi'?0:lang==='mr'?1:-1]||'';},descriptionIds:Object.freeze(Object.keys(descriptions))});

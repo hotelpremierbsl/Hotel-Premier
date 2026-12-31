@@ -85,11 +85,15 @@ class HotelPremierApp {
     try { this.bindMenuSearchEvents(); } catch (e) { console.warn('[Init] search controls:', e); }
     try { await this.loadMenuData(); } catch (e) { console.warn('[Init] loadMenuData:', e); }
     try { this.updateUILanguage(); } catch (e) { console.warn('[Init] updateUILanguage:', e); }
+    // Give mobile browsers a chance to handle input between startup batches.
+    if (window.scheduler?.yield) await window.scheduler.yield();
     try { this.renderCategoryCards(); } catch (e) { console.warn('[Init] renderCategoryCards:', e); }
     try { this.renderCategories(); } catch (e) { console.warn('[Init] renderCategories:', e); }
     try { this.renderQuickFilters(); } catch (e) { console.warn('[Init] renderQuickFilters:', e); }
+    if (window.scheduler?.yield) await window.scheduler.yield();
     try { this.renderMenu(); } catch (e) { console.warn('[Init] renderMenu:', e); }
     try { this.renderMenuSectionDrawer(); } catch (e) { console.warn('[Init] renderMenuSectionDrawer:', e); }
+    if (window.scheduler?.yield) await window.scheduler.yield();
     try { this.renderLocationQR(); } catch (e) { console.warn('[Init] renderLocationQR:', e); }
     try { this.renderLocalAttractions(); } catch (e) { console.warn('[Init] renderLocalAttractions:', e); }
     try { await this.initHeroCarousel(); } catch (e) { console.warn('[Init] initHeroCarousel:', e); }
@@ -973,9 +977,9 @@ class HotelPremierApp {
       const text = this.t(key);
       if (text) {
         if (el.tagName === 'OPTION') {
-          el.text = text;
+          if (el.text !== text) el.text = text;
         } else {
-          el.innerHTML = text;
+          if (el.innerHTML !== text) el.innerHTML = text;
         }
       }
     });
