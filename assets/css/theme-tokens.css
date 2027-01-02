@@ -1005,3 +1005,23 @@ dialog.dish-photo-viewer[open] { display:grid; grid-template-rows:auto minmax(0,
 #dish-detail-modal .variant-btn-name { min-width:0; overflow-wrap:anywhere; }
 #dish-detail-modal .variant-btn-price { flex:none; align-self:center; }
 @media(max-width:600px) { dialog.dish-photo-viewer[open] { width:100%; height:var(--overlay-viewport-height,100dvh); border-radius:0; padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); } }
+
+/* Collapsible guest information follows the existing light and dark surfaces. */
+.guest-guide {
+  margin: 24px auto 36px;
+  max-width: 960px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0 18px;
+  text-align: left;
+}
+.guest-guide summary { cursor:pointer; padding:16px 0; line-height:1.5; font-weight:700; color:var(--text); }
+.guest-guide > summary, .guest-guide a { color:var(--accent); font-weight:700; }
+.guest-guide details { border-top:1px solid var(--border); }
+.guest-guide p { color:var(--muted); line-height:1.65; margin:0 0 16px; }
+.guest-guide span[lang] { display:none; }
+html:not(:lang(hi)):not(:lang(mr)) .guest-guide span[lang=en],
+html:lang(hi) .guest-guide span[lang=hi],
+html:lang(mr) .guest-guide span[lang=mr] { display:inline; }

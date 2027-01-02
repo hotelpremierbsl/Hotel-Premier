@@ -202,7 +202,7 @@ class HotelPremierApp {
     const diningContainer = document.querySelector('.editorial-dining-container');
     const controls = diningContainer?.querySelector('.dining-view-controls');
     const featuredDishes = diningContainer?.querySelector('.signature-creations-wrapper');
-    if (!diningContainer || !controls || !featuredDishes) return;
+    if (!diningContainer || !controls || !featuredDishes || diningContainer.classList.contains('qr-menu-first')) return;
 
     diningContainer.insertBefore(controls, featuredDishes);
     const menu = diningContainer.querySelector('#menu-container');
@@ -731,6 +731,12 @@ class HotelPremierApp {
       this.closeMenuSectionDrawer({ restoreFocus:false });
     }
     this.activeSection = sectionId;
+    // Keep the hotel's hero heading on Home and identify the visible section elsewhere.
+    const heading = sectionId !== 'section-home' && document.getElementById(sectionId)?.querySelector?.('h2');
+    if (heading) {
+      heading.setAttribute('role','heading');
+      heading.setAttribute('aria-level','1');
+    }
     if (sectionId === 'section-concierge') window.HotelGuestNetwork?.renderConcierge();
 
     // Show ONLY the requested section; hide all other sections separately

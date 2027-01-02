@@ -1032,7 +1032,75 @@
       <p class="jain-request"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17C1 7 12 6 21 2c0 10-2 20-13 17Z" fill="currentColor"/><path d="M3 22Q8 14 17 9" stroke="#eed297" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="jainMenu">Jain preparation available on request.</span></p>
     </div>
 
-    <div class="editorial-dining-container">
+    <div class="editorial-dining-container qr-menu-first">
+      <!-- Focused menu search: labelled field, saved dishes and quiet history. -->
+      <div class="dining-view-controls">
+        <button type="button" class="menu-tools-dock" onclick="window.HotelMenuTools.open()" aria-label="Open menu" aria-controls="menu-tools-dialog">☰ <span>Menu</span></button>
+        <dialog id="menu-tools-dialog" aria-labelledby="menu-tools-title">
+          <div class="menu-tools-heading"><h3 id="menu-tools-title">Menu</h3><button type="button" class="menu-icon-button" onclick="window.HotelMenuTools.search()" aria-label="Search menu" aria-controls="menu-tools-search-panel" aria-expanded="false" id="menu-search-toggle"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" class="menu-icon-button" onclick="window.HotelMenuTools.close()" aria-label="Close menu">×</button></div>
+          <div class="menu-tools-quick">
+  <button type="button" id="floating-menu-toggle-btn" class="floating-menu-toggle-btn" onclick="window.HotelMenuTools.section('all')" aria-label="View full menu" aria-controls="menu-items-grid">
+    <svg class="floating-menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="floating-btn-text">All dishes</span>
+  </button>
+            <button type="button" class="btn-favorites-filter" id="btn-favorites-filter" onclick="window.HotelMenuTools.favorites()" aria-label="View favorite dishes" aria-pressed="false"><span class="fav-filter-icon" aria-hidden="true">♥</span><span class="fav-filter-label" data-i18n="favoritesFilter">My Favorites</span><span class="fav-filter-count" id="favorites-count-badge">0</span></button>
+          </div>
+          <div id="menu-tools-search-panel" hidden>
+            <div class="dining-search-filter-bar">
+              <div class="menu-search-heading"><label for="menu-search-input">Search the menu</label></div>
+              <div class="search-input-wrapper" role="search">
+                <svg class="menu-search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                <input type="search" id="menu-search-input" placeholder="Find a dish or ingredient" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search all pure veg dishes" aria-describedby="menu-search-status">
+                <button class="clear-search-btn hp-inline-d0466aa33fa8" id="clear-search-btn" type="button" aria-label="Clear search query"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+              </div>
+              <p id="menu-search-status" class="menu-search-status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="menu-tools-matches" aria-label="Matching dishes"></div>
+            <button type="button" class="btn-primary menu-tools-view" onclick="window.HotelMenuTools.results()" id="menu-tools-results" hidden>View all results</button>
+          </div>
+          <nav id="menu-tools-sections" aria-label="Menu sections"></nav>
+        </dialog>
+      </div>
+
+      <!-- Main Unified Responsive Menu Container -->
+      <main class="menu-container" id="menu-container">
+        <div id="menu-items-grid">
+          <!-- Initial skeleton placeholders replaced when assets/js/app.js renders -->
+          <div class="menu-skeleton-grid" id="menu-skeleton-grid" aria-hidden="true">
+            <div class="skeleton-card">
+              <div class="skeleton-image skeleton-shimmer"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
+              </div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-image skeleton-shimmer"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
+              </div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-image skeleton-shimmer"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
+              </div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-image skeleton-shimmer"></div>
+              <div class="skeleton-content">
+                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
+                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
       <!-- Signature Creations Editorial Showcase -->
       <div class="signature-creations-wrapper">
         <div class="hp-inline-9e8c00b4b7ce">
@@ -1137,75 +1205,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Focused menu search: labelled field, saved dishes and quiet history. -->
-      <div class="dining-view-controls">
-        <button type="button" class="menu-tools-dock" onclick="window.HotelMenuTools.open()" aria-label="Open menu" aria-controls="menu-tools-dialog">☰ <span>Menu</span></button>
-        <dialog id="menu-tools-dialog" aria-labelledby="menu-tools-title">
-          <div class="menu-tools-heading"><h3 id="menu-tools-title">Menu</h3><button type="button" class="menu-icon-button" onclick="window.HotelMenuTools.search()" aria-label="Search menu" aria-controls="menu-tools-search-panel" aria-expanded="false" id="menu-search-toggle"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" class="menu-icon-button" onclick="window.HotelMenuTools.close()" aria-label="Close menu">×</button></div>
-          <div class="menu-tools-quick">
-  <button type="button" id="floating-menu-toggle-btn" class="floating-menu-toggle-btn" onclick="window.HotelMenuTools.section('all')" aria-label="View full menu" aria-controls="menu-items-grid">
-    <svg class="floating-menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="floating-btn-text">All dishes</span>
-  </button>
-            <button type="button" class="btn-favorites-filter" id="btn-favorites-filter" onclick="window.HotelMenuTools.favorites()" aria-label="View favorite dishes" aria-pressed="false"><span class="fav-filter-icon" aria-hidden="true">♥</span><span class="fav-filter-label" data-i18n="favoritesFilter">My Favorites</span><span class="fav-filter-count" id="favorites-count-badge">0</span></button>
-          </div>
-          <div id="menu-tools-search-panel" hidden>
-            <div class="dining-search-filter-bar">
-              <div class="menu-search-heading"><label for="menu-search-input">Search the menu</label></div>
-              <div class="search-input-wrapper" role="search">
-                <svg class="menu-search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-                <input type="search" id="menu-search-input" placeholder="Find a dish or ingredient" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search all pure veg dishes" aria-describedby="menu-search-status">
-                <button class="clear-search-btn hp-inline-d0466aa33fa8" id="clear-search-btn" type="button" aria-label="Clear search query"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-              </div>
-              <p id="menu-search-status" class="menu-search-status" role="status" aria-live="polite"></p>
-            </div>
-            <div id="menu-tools-matches" aria-label="Matching dishes"></div>
-            <button type="button" class="btn-primary menu-tools-view" onclick="window.HotelMenuTools.results()" id="menu-tools-results" hidden>View all results</button>
-          </div>
-          <nav id="menu-tools-sections" aria-label="Menu sections"></nav>
-        </dialog>
-      </div>
-
-      <!-- Main Unified Responsive Menu Container -->
-      <main class="menu-container" id="menu-container">
-        <div id="menu-items-grid">
-          <!-- Initial skeleton placeholders replaced when assets/js/app.js renders -->
-          <div class="menu-skeleton-grid" id="menu-skeleton-grid" aria-hidden="true">
-            <div class="skeleton-card">
-              <div class="skeleton-image skeleton-shimmer"></div>
-              <div class="skeleton-content">
-                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
-              </div>
-            </div>
-            <div class="skeleton-card">
-              <div class="skeleton-image skeleton-shimmer"></div>
-              <div class="skeleton-content">
-                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
-              </div>
-            </div>
-            <div class="skeleton-card">
-              <div class="skeleton-image skeleton-shimmer"></div>
-              <div class="skeleton-content">
-                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
-              </div>
-            </div>
-            <div class="skeleton-card">
-              <div class="skeleton-image skeleton-shimmer"></div>
-              <div class="skeleton-content">
-                <div class="skeleton-text skeleton-title skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-subtitle skeleton-shimmer"></div>
-                <div class="skeleton-text skeleton-price skeleton-shimmer"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
 
     </div>
   </section>
