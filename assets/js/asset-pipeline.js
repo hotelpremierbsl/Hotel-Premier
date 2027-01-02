@@ -198,12 +198,16 @@ constructor(){this.processedCache=new Map();}
      * Standardized HTML Markup Generator for Room Slides
      */
     renderRoomMedia(imgUrl, room, idx) {
+      const imagePath = String(imgUrl).split('?')[0];
+      const subject = /washroom/.test(imagePath) ? 'Bathroom' : /balcony/.test(imagePath) ? 'Balcony' :
+        /headboard/.test(imagePath) ? 'Headboard detail' : /bed-|beds-/.test(imagePath) ? 'Beds' : 'Room view';
+      const roomLabel = String(room.name).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
       return `
         <div class="room-carousel-slide hp-room-pedestal">
           <div class="hp-room-frame">
             <img height="900" width="1200"
               src="${imgUrl}"
-              alt="${room.name} Photo ${idx + 1}"
+              alt="${roomLabel} — ${subject} ${idx + 1}"
               class="room-card-img hp-room-asset"
               loading="lazy"
               onerror="window.AssetPipeline.handleImageError(this)"
